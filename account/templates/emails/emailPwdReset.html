@@ -1,4 +1,10 @@
+{% load static %}
+{% load urls %}
 {% autoescape on %}
+<div style="width: 100%; display: flex; justify-content: center; place-items: center;">
+    <img src="{% static 'images/logo.png' %}" alt="LeroyBuliro.com" />
+</div>
+<br><br>
 Hi there,
 
 Looks like a request was made to reset the password for your account. No problem! You can reset your password now by clicking the link below:
@@ -9,5 +15,5 @@ The link will expire in 24hrs.
 
 If you didn't request for a password change, feel free to delete this email and carry on as usual.
 
--- The LeroyBuliro.com Team
+-- The LeroyBuliro.net Team
 {% endautoescape %}

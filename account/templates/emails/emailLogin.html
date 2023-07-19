@@ -1,4 +1,10 @@
+{% load static %}
+{% load urls %}
 {% autoescape on %}
+<div style="width: 100%; display: flex; justify-content: center; place-items: center;">
+    <img src="{% static 'images/logo.png' %}" alt="LeroyBuliro" />
+</div>
+<br><br>
 Hello,
 
 No need to worry, you can log into your account by clicking the link below:
@@ -7,5 +13,5 @@ http://{{siteURI}}{% url 'account:signinauth' uidcoded=uid token=token %}
 
 If you didn't request a login link, feel free to delete this email and carry on!
 
--- The LeroyBuliro.com Team
+-- The LeroyBuliro.net Team
 {% endautoescape %}

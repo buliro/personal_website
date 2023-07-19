@@ -1,4 +1,10 @@
+{% load static %}
+{% load urls %}
 {% autoescape on %}
+<div style="width: 100%; display: flex; justify-content: center; place-items: center;">
+    <img src="{% static 'images/logo.png' %}" alt="LeroyBuliro.com" />
+</div>
+<br><br>
 Greetings {{ name }},
 
 As you requested, your LeroyBuliro.com account password has been updated.
@@ -7,5 +13,5 @@ As you requested, your LeroyBuliro.com account password has been updated.
 https://www.leroybuliro.com/account/myaccount. -->
 Thank you and see you soon.
 
--- The LeroyBuliro.com Team
+-- The LeroyBuliro.net Team
 {% endautoescape %}

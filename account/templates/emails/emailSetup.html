@@ -1,4 +1,10 @@
+{% load static %}
+{% load urls %}
 {% autoescape on %}
+<div style="width: 100%; display: flex; justify-content: center; place-items: center;">
+    <img src="{% static 'images/logo.png' %}" alt="LeroyBuliro.com" />
+</div>
+<br><br>
 Hi {{name}},
 
 Welcome to LeroyBuliro.com! Your new account has been setup.
@@ -9,5 +15,5 @@ https://{{siteURI}}{% url 'account:activate' uidcoded=uid token=token %}
 
 If you received this email in error, you can safely ignore it.
 
--- The LeroyBuliro.com Team
+-- The LeroyBuliro.net Team
 {% endautoescape %}

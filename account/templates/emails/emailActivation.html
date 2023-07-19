@@ -1,11 +1,17 @@
+{% load static %}
+{% load urls %}
 {% autoescape on %}
+<div style="width: 100%; display: flex; justify-content: center; place-items: center;">
+    <img src="{% static 'images/logo.png' %}" alt="LeroyBuliro" />
+</div>
+<br><br>
 Hello,
 
-Somebody just used this email address to sign up at LeroyBuliro.com.
+Somebody just used this email address to sign up at LeroyBuliro.net.
 
 If this was you, verify your email by clicking on the link below:
 
 http://{{siteURI}}{% url 'account:activate' uidcoded=uid token=token %}
 
--- The LeroyBuliro.com Team
+-- The LeroyBuliro.net Team
 {% endautoescape %}
