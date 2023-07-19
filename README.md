@@ -57,9 +57,9 @@ Once the container has stopped, you can remove it by using the rm command.
 
 `python3 manage.py migrate`
 
-Reach out to one of the collaborators and request for the environment variables. The app will not run without the required environment variables
+Reach out to one of the collaborators and request for the environment variables. The app will not run without the required environment variables such as the app key.
 
-`echo "your environment variables" >> .env`
+`cp development.env .env`
 
 ### Start development server locally
 
