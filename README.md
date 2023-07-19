@@ -22,7 +22,26 @@ $ source /path/to/venv/bin/activate
 (venv)$ pip install -r requirements.txt
 ```
 
-## Option 1: Running the Django app on Docker
+## Option 1: Running the Django app locally
+
+### Setup Website
+#### Create db
+
+`cat setup_mysql.sql | mysql -h localhost -u root -p`
+
+#### Migrate db
+
+`python3 manage.py migrate`
+
+Reach out to one of the collaborators and request for the environment variables. The app will not run without the required environment variables such as the app key.
+
+`cp development.env .env`
+
+### Start development server locally
+
+`python3 manage.py runserver`
+
+## Option 2: Running the Django app on Docker
 In the terminal, change directory to the personal_website directory then run the command below to start the app container.
 
 <!-- `docker compose up -d` -->
@@ -45,25 +64,6 @@ Use the stop command to stop the container.
 Once the container has stopped, you can remove it by using the rm command.
 
 `docker rm -f <the-container-ids>`
-
-## Option 2: Running the Django app locally
-
-### Setup Website
-#### Create db
-
-`cat setup_mysql.sql | mysql -h localhost -u root -p`
-
-#### Migrate db
-
-`python3 manage.py migrate`
-
-Reach out to one of the collaborators and request for the environment variables. The app will not run without the required environment variables such as the app key.
-
-`cp development.env .env`
-
-### Start development server locally
-
-`python3 manage.py runserver`
 
 # License
 Licensed under the [3-clause BSD license](https://en.wikipedia.org/wiki/BSD_licenses#3-clause_license_.28.22Revised_BSD_License.22.2C_.22New_BSD_License.22.2C_or_.22Modified_BSD_License.22.29)
