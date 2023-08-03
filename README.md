@@ -11,7 +11,7 @@
 ## Install dependencies:
 ### Ubuntu 20.04
 ```
-$ (sudo) apt-get install build-essential python3 python3-pip python3-dev python3-setuptools python3-virtualenv libxml2-dev libxslt1-dev python3-dev libpq-dev libffi-dev libssl-dev
+$ (sudo) apt-get install python3-dev default-libmysqlclient-dev build-essential python3-pip python3-setuptools python3-virtualenv 
 ```
 
 ### Install requirements in a virtual environment

@@ -2,9 +2,10 @@ import os
 from dotenv import load_dotenv
 from pathlib import Path
 load_dotenv()
-    
-BASE_DIR = Path(__file__).resolve().parent.parent
-# BASE_DIR = "leroy.buliro.net"
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# BASE_DIR = Path(__file__).resolve().parent.parent
+# BASE_DIR = "leroybuliro.me"
 SECRET_KEY = os.getenv('pwakey')
 
 if os.getenv('environment') == "dev":
@@ -62,7 +63,8 @@ WSGI_APPLICATION = 'pwa.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
+        # 'ENGINE': 'django.db.backends.mysql',
+        'ENGINE': 'mysql.connector.django',
         'NAME': os.getenv('MYSQLname'),
         'USER': os.getenv('MYSQLuser'),
         'PASSWORD': os.getenv('MYSQLpwd'),
