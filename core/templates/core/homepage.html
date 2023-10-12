@@ -108,13 +108,33 @@
         <p>Apart from his technological pursuits, Leroy, who goes by the stage name <a href="https://ra.co/dj/lerb" target="_blank" >LERB</a>, is a renowned underground DJ. He has garnered accolades for his exceptional talent and captivated audiences on large stages. Additionally, his skillful performances have also reached a vast listenership through radio broadcasts, touching the hearts of thousands.</p>
         <br><br>
         <video src="{% static 'core/media/intro.mp4' %}" autoplay muted loop></video>
-        <div class="music_img">            
-            <img src="{% static 'core/media/lerb2.jpg' %}"/>            
-            <img src="{% static 'core/media/lerb10.jpg' %}"/>            
-            <img src="{% static 'core/media/lerb9.jpg' %}"/>
-            <img src="{% static 'core/media/lerb11.jpeg' %}"/>            
-            <img src="{% static 'core/media/lerb4.jpg' %}"/>            
-        </div>
+        <div class="music_img-container">
+            <div class="music_img">
+                <img src="{% static 'core/media/lerb2.jpg' %}">
+                <img src="{% static 'core/media/lerb10.jpg' %}">
+                <img src="{% static 'core/media/lerb9.jpg' %}">
+                <img src="{% static 'core/media/lerb11.jpeg' %}">
+                <img src="{% static 'core/media/lerb4.jpg' %}">
+            </div>
+        </div>        
     </div>
 </div>
+<script>
+    $(document).ready(function() {
+        var scrollSpeed = 50; // Adjust the scroll speed (lower is faster)
+        
+        function scrollImages() {
+            var scrollingDiv = $(".music_img");
+            var hiddenWidth = scrollingDiv.width();
+            scrollingDiv.css("overflow", "hidden");
+            scrollingDiv.animate({marginLeft: -hiddenWidth}, 10000, "linear", function() {
+                scrollingDiv.css("margin-left", "100%");
+                scrollImages();
+            });
+        }
+    
+        scrollImages();
+    });
+    </script>
+    
 {% endblock page %}

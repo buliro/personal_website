@@ -500,29 +500,24 @@ video {
 #music video {
     margin-bottom: 10px;
 }
+.music_img-container {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
 .music_img {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    display: -ms-grid; /* For IE10 */
-    -ms-grid-columns: 1fr 1fr; /* For IE10 */
-    display: -webkit-grid;
-    -webkit-grid-template-columns: 1fr 1fr;
-    grid-gap: 10px;
+    display: inline-block;
+    white-space: nowrap;
 }
 
-.music_img img{
-    width: 100%;
-    height: auto;
+.music_img img {
+    width: auto; /* Adjust image width as needed */
+    height: 400px; /* Maintain aspect ratio */
 }
 
-.music_img img:nth-child(3) {
-    display: grid;
-    grid-column-start: 1;
-    grid-column-end: 3;
-    display: -webkit-grid;
-    -webkit-grid-column-start: 1;
-    -webkit-grid-column-end: 3;
-    display: -ms-grid; /* For IE10 */
-    -ms-grid-columns: 1; /* For IE10 */
-    -ms-grid-column-span: 2; /* For IE10 */
+@media (max-width: 767px) {
+    .music_img img {
+        width: auto; /* Adjust image width as needed */
+        height: 200px; /* Maintain aspect ratio */
+    }
 }
