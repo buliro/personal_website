@@ -9,6 +9,6 @@ urlpatterns = [
     path("logs/", BlogView, name="blog"),
     path("logs/<int:pk>/<slug:slug>/", PostView, name="article"),
     # path("legal/", LegalView.as_view(), name="legal"),
-    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
-    path('robots.txt', TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
+    # path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
+    # path('robots.txt', TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
 ]
