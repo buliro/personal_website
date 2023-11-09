@@ -33,6 +33,11 @@
     font-style: normal;
 }
 
+:root {
+    font-size: 16px;
+    --primary-button-color: #168dd9;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -365,15 +370,27 @@ footer {
     }
 }
 
+@keyframes acid {
+    0% {
+        background-color: #db8d18;;
+    }
+    50% {
+        background-color: #15da46;
+    }
+    100% {
+        background-color: #168dd9;
+    }
+}
+
 footer .review {
     position: absolute;
     right: 3%;
     top: -15px;
-    background-color: #f44336;
     border-radius: 50%;
     width: 30px;
     height: 30px;
-    animation: pulse 3s infinite; /* Apply the pulse animation */
+    animation: pulse 3s infinite, acid 3s infinite ease-in-out;
+    animation-delay: 0.5s, 0.5s;
 }
 
 footer .review img {    
