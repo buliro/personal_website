@@ -190,6 +190,7 @@
 
             <div class="footer">
                 <span>© 2017 - {{current_year}} Leroy Buliro.</span>
+                {% if social %}
                 <div class="socials">
                     <a href="https://www.twitter.com/leroybuliro/" target="_blank" rel="noreferrer">
                         <img class="slink" src="{% static 'core/media/x.svg' %}" alt="find leroy on X">
@@ -201,6 +202,7 @@
                         <img class="slink" src="{% static 'core/media/linkedin.svg' %}" alt="find leroy on LinkedIn">
                     </a>
                 </div>
+                {% endif %}
             </div>
 
         </footer>
