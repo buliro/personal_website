@@ -9,9 +9,9 @@
 {% endblock head %}
 
 {% block navmenu %}
-<!-- <a href="{% url 'core:home' %}">HOME</a>
 <a id="menuactive" >LOGS</a>
-<a href="{% url 'core:home' %}">PODCAST</a> -->
+<a href="{% url 'core:home' %}#podcast">PODCAST</a>
+<a href="{% url 'core:home' %}#music">MUSIC</a>
 {% endblock navmenu %}
 
 {% block page %}
@@ -22,9 +22,9 @@
             <img class="icon_search" src="{% static 'core/media/search.svg' %}" >
         </div>
         <div class="filter">
-            <button>Date range</button>
-            <button>Category</button>
-            <button>Clear filters</button>
+            <button type="button">Date range</button>
+            <button type="button">Category</button>
+            <button type="reset">Clear filters</button>
         </div>
     </div>
     <div class="blogpage">
@@ -41,15 +41,15 @@
                         {% endif %}
                     </div>
                     <div>
-                        <h2>{{ article.title }}</h2>
+                        <div class="pubDate">{{ article.publishdate }}</div>
+                        <h3>{{ article.title }}</h3>
                         <br>
-                        {% if article.extract %}
+                        <!-- {% if article.extract %}
                             <div class="extract">{{ article.extract }}</div>
                         {% else %}
                             <div class="extract">{{ article.content | safe | truncatewords:20 }}</div>
                         {% endif %}
-                        <br>
-                        <div class="pubDate">{{ article.publishdate }}</div>
+                        <br> -->
                     </div>
                 </a>
             </article>

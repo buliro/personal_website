@@ -89,6 +89,12 @@ h6 {
     font-family: Raleway;
 }
 
+a, a:hover {
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+}
+
 /* ==========================================================================
    #Notifications
    ========================================================================== */
@@ -358,7 +364,7 @@ footer {
     padding: 14px 0;
 }
 
-@keyframes pulse {
+/* @keyframes pulse {
     0% {
         transform: scale(1);
     }
@@ -380,9 +386,9 @@ footer {
     100% {
         background-color: #168dd9;
     }
-}
+} */
 
-footer .review {
+/* footer .review {
     position: absolute;
     right: 3%;
     top: -15px;
@@ -402,7 +408,7 @@ footer .review img {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-}
+} */
 
 .disclaimers {
     width: 100%;
@@ -466,6 +472,13 @@ footer .review img {
 .footer .socials .slink {
     width: 14px;
     height: 14px;
+}
+
+.footer .review {
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 @media screen and (max-width: 767px) {

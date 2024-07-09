@@ -39,6 +39,17 @@
     color: #818181;
 }
 
+.home .sidelink {
+    color: #7dba5c;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: right;
+    text-decoration: none;
+    cursor: pointer;
+    float: right;
+}
+
 .home .title-divider {
     width: 70px;
     height: 5px;
@@ -503,6 +514,13 @@ video {
 .music_img-container {
     overflow: hidden;
     white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    display: -ms-flexbox;
+    -ms-flex-direction: column;
+    display: -webkit-flex;
+    -webkit-flex-direction: column;
+    gap: 10px;
 }
 
 .music_img {

@@ -5,7 +5,8 @@
 <title>{{ article.title }} | Logs by Leroy Buliro</title>
 <meta name="description" content="{{ article.extract }}">
 <meta name="keyword" content="{{episode.tags}}">
-<link rel="stylesheet" href="{% static 'core/styles/articlelayout.css' %}">
+<link rel="stylesheet" href="{% static 'core/styles/post.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script type="text/javascript">
     document.addEventListener('DOMContentLoaded', ()=> {
         $(document).ready(()=> {
@@ -57,9 +58,9 @@
 {% endblock head %}
 
 {% block navmenu %}
-<a href="{% url 'core:home' %}">HOME</a>
-<!-- <a href="{% url 'core:blog' %}">LOGS</a>
-<a href="{% url 'core:home' %}">PODCAST</a> -->
+<a href="{% url 'core:blog' %}">LOGS</a>
+<a href="{% url 'core:home' %}#podcast">PODCAST</a>
+<a href="{% url 'core:home' %}#music">MUSIC</a>
 {% endblock navmenu %}
 
 {% block page %}
@@ -80,17 +81,47 @@
                 <div class="pubDate">By <strong>{{ article.writer }}</strong> | {{ article.publishdate }}</div>
                 {% if article.credit %}
                 <span class="credit">{{ article.credit }}</span>
-                {% else %}
-                <div style="display: none;"></div>
                 {% endif %}
             </div>
         </section>
+        <div class="post-share articlecontent">
+            <h4>Share this article</h4>
+            <div class="share-icons">
+                <a target="_blank" aria-label="X" href="https://x.com/intent/tweet?url={{ request.build_absolute_uri|urlencode }}&text={{ article.title }}" class="share-icon">
+                    <i class="fa-brands fa-square-x-twitter"></i>
+                </a>
+                <a target="_blank" aria-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" class="share-icon">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a target="_blank" aria-label="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}&title={{ article.title }}" class="share-icon">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a target="_blank" aria-label="Email" href="mailto:?subject={{ article.title }}&body={{ request.build_absolute_uri }}" class="share-icon">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a type="button" aria-label="Share" class="share-icon" onclick="copyLink()">
+                    <!-- <i class="fa-solid fa-share-nodes"></i> -->
+                    <i class="fas fa-copy"></i>
+                </a>
+            </div>
+            <script>
+                function copyLink() {
+                    var copyText = "{{ request.build_absolute_uri }}";
+                    navigator.clipboard.writeText(copyText).then(function() {
+                        alert('Link copied to clipboard');
+                    }, function() {
+                        console.error('Failed to copy link to clipboard');
+                    });
+                }
+            </script>
+            </div>
+        </div>
         <div class="articlecontent">
             <div class="content">{{ article.content | safe }}</div>
         </div>
     </article>
     <div class="aboutsec">
-        <!-- <img src="{% static 'core/media/about.jpg' %}" alt="leroy" style="border-radius: 50%; border: 1px #c2c2c2b9 solid; max-width: 7em; padding: 0.3em;"> -->
+        <img src="{% static 'core/media/about.jpg' %}" alt="leroy" style="border-radius: 50%; border: 1px #c2c2c2b9 solid; max-width: 7em; padding: 0.3em;">
         <div>
             <p class="header">Join the Discussion</h2>
             <p>Hi there. Welcome to my personal website, a place for me to log snapshots of my life over the years, share stories as told by others, and periodically post technical content that may interest a couple other people. Thank you for being part of the community.</p>
