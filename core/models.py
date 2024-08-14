@@ -80,6 +80,7 @@ class Article(models.Model):
     writer = models.CharField(max_length=100, default = 'Leroy Buliro')
     credit = models.CharField(max_length=700, blank=True, null=True)
     publishdate = models.DateField(auto_now_add=False)
+    updatedate = models.DateField(auto_now_add=False, blank=True, null=True)
     extract = models.CharField(max_length=2000, blank=True, null=True)
     content = RichTextField(config_name='full_editor', blank=True, null=True)
     likes = models.PositiveIntegerField(default=0)
