@@ -78,7 +78,13 @@
                 </a>
                 <div class="category">{{ article.category }}</div>
                 <div class="title">{{ article.title }}</div>
-                <div class="pubDate">By <strong>{{ article.writer }}</strong> | {{ article.publishdate }}</div>
+                <div class="pubDate">By <strong>{{ article.writer }}</strong> | 
+                    {% if article.updated %}
+                    Updated {{ article.updated | date:'F j, Y' }}
+                    {% else %}
+                    {{ article.publishdate }}
+                    {% endif %}
+                </div>
                 {% if article.credit %}
                 <span class="credit">{{ article.credit }}</span>
                 {% endif %}
