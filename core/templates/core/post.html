@@ -79,8 +79,8 @@
                 <div class="category">{{ article.category }}</div>
                 <div class="title">{{ article.title }}</div>
                 <div class="pubDate">By <strong>{{ article.writer }}</strong> | 
-                    {% if article.updated %}
-                    Updated {{ article.updated | date:'F j, Y' }}
+                    {% if article.updatedate %}
+                    Updated {{ article.updated_at | date:'F j, Y' }}
                     {% else %}
                     {{ article.publishdate }}
                     {% endif %}
