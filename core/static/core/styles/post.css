@@ -190,10 +190,16 @@ nav {
 .articlecontent {
     margin: 0 20%;
 }
-.content > p, h1, h2, h3, h4, h5, h6 {
+.content > p {
     color: #FFFFFF;
     font-family: Raleway;
     font-size: 1em;
+    line-height: 2em;
+    margin-bottom: 2em;
+}
+.content > h1, h2, h3, h4, h5, h6 {
+    color: #FFFFFF;
+    font-family: Raleway;
     line-height: 2em;
 }
 .content a, a:hover {
@@ -210,9 +216,6 @@ nav {
     line-height: 1.4em;
     margin-bottom: 2em;
     padding-left: 4%;
-}
-.content p {
-    margin-bottom: 2em;
 }
 .content p:first-child::first-letter {
     font-family: Raleway;
