@@ -518,29 +518,24 @@ video {
     margin-bottom: 10px;
 }
 .music_img-container {
-    overflow: hidden;
-    white-space: nowrap;
+    overflow-x: auto; /* Enable horizontal scrolling */
+    scroll-snap-type: x mandatory; /* Enable scroll snapping */
     display: flex;
-    flex-direction: column;
-    display: -ms-flexbox;
-    -ms-flex-direction: column;
-    display: -webkit-flex;
-    -webkit-flex-direction: column;
     gap: 10px;
 }
 
-.music_img {
-    display: inline-block;
-    white-space: nowrap;
+.img-container {
+    scroll-snap-align: start; /* Snap each image to the start of the container */
+    flex: 0 0 auto; /* Prevent images from shrinking */
 }
 
-.music_img img {
+.img-container img {
     width: auto; /* Adjust image width as needed */
     height: 400px; /* Maintain aspect ratio */
 }
 
 @media (max-width: 767px) {
-    .music_img img {
+    .img-container img {
         width: auto; /* Adjust image width as needed */
         height: 200px; /* Maintain aspect ratio */
     }
