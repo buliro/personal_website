@@ -221,8 +221,26 @@ nav {
     float: left;
     line-height: 0.9em;
 }
+.tags {
+    text-align: left;
+    margin: 3em 0;
+}
+.tags .header {
+    font-family: Raleway;
+    font-size: 1em;
+    color: #fff;
+}
+.tag {
+    font-family: Raleway;
+    font-size: 1em;
+    color: #fff;
+    background-color: #168dd9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 0.5em 0.5em;
+}
 .aboutsec {
-    padding: 2rem 10rem;
+    margin: 0 20%;
     text-align: center;
     border-top: 1px #d6d6d669 solid;
     display: flex;
@@ -384,7 +402,7 @@ textarea {
         font-size: 17px;
     }
     .aboutsec {
-        padding: 2rem 1rem;
+        margin: 32px 2% 10px 2%;
     }
     .commentsec {
         padding: 0 2% 2rem 2%;
