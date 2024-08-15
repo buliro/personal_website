@@ -1,5 +1,8 @@
 *~
 .vscode
+media_cdn/
+static_cdn/
+static/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -110,6 +113,8 @@ celerybeat.pid
 # Environments
 .env
 .venv
+.env.dev
+.env.prod
 env/
 venv/
 ENV/
