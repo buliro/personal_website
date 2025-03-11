@@ -213,7 +213,8 @@
     background-color: #168dd9;
     padding: 2px 12px;
     border-radius: 8px;
-    margin: 0 6px;
+    margin: 6px;
+    white-space: nowrap;
 }
 .aboutsec {
     margin: 0 20%;
