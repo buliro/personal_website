@@ -175,6 +175,7 @@ a, a:hover {
     width: 100%;
     background-color: #171a23;
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     z-index: 3;
 }
 
