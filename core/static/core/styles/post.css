@@ -97,6 +97,11 @@
     height: 100%;
     color: #fff;
 }
+.share-icons i:hover {
+    fill: var(--primary-color-blue);
+    color: var(--primary-color-blue);
+}
+
 /*
 .share-options {
     position: absolute;
