@@ -201,7 +201,7 @@ article .header {
     text-align: left;
     margin: 3em 0;
 }
-.tags .header {
+.tags > p {
     font-family: Raleway;
     font-size: 1em;
     color: #fff;
@@ -213,7 +213,7 @@ article .header {
     background-color: #168dd9;
     padding: 2px 12px;
     border-radius: 8px;
-    margin: 0.5em 0.5em;
+    margin: 12px;
 }
 .aboutsec {
     margin: 0 20%;
