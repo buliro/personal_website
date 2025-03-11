@@ -127,10 +127,7 @@
                 <div class="articlecontent">
                     <div class="content">{{ article.content | safe }}</div>
                     <div class="tags">
-                        <p>Tags:</p>
-                        {% for tag in article.tags.all %}
-                            <span class="tag">#{{ tag }}</span>
-                        {% endfor %}
+                        <p>Tags: {% for tag in article.tags.all %}<span class="tag">#{{ tag }}</span>{% endfor %}</p>
                     </div>
                 </div>
             </article>
