@@ -33,7 +33,7 @@
 .meta a:hover {
     text-decoration: none;
 }
-article .header {
+.heading {
     color: #000;
     font-family: CrimsonPro;
     font-size:48px;
