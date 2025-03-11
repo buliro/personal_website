@@ -179,7 +179,7 @@
     font-family: Raleway;
     line-height: 2em;
 }
-.content > a, a:hover {
+.content > a {
     color: #76cbff;
     font-family: Raleway;
     font-size: 1em;
@@ -375,7 +375,8 @@ textarea {
         font-size: 7em;
         line-height: 0.7em;
     }
-    .content > p, a, a:hover {
+    .content > p,
+    .content > a {
         line-height: 1.4em;
         font-size: 17px;
     }
