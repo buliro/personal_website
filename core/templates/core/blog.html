@@ -15,51 +15,57 @@
 {% endblock navmenu %}
 
 {% block page %}
-<div>
+<main>
     <div class="search">
-        <div>
-            <input type="text" placeholder="Search">
-            <img class="icon_search" src="{% static 'core/media/search.svg' %}" >
-        </div>
-        <div class="filter">
-            <button type="button">Date range</button>
-            <button type="button">Category</button>
-            <button type="reset">Clear filters</button>
+        <div class="container">
+            <div class="search-content inner">
+                <div class="search-input">
+                    <input type="text" placeholder="Search">
+                    <img class="icon_search" src="{% static 'core/media/search.svg' %}" >
+                </div>
+                <div class="filter">
+                    <button type="button">Date range</button>
+                    <button type="button">Category</button>
+                    <button type="reset">Clear filters</button>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="blogpage">
-        {% if articles %}
-        <div id="articles">
-            {% for article in articles %}
-            <article>
-                <a class="articlediv" href="{% url 'core:article' pk=article.id slug=article.slug %}">                    
-                    <div class="image">
-                        {% if article.featureimageURI %}
-                            <img class="blogimage" src="{{ article.featureimageURI }}" alt="{{ article.title }}">
-                        {% else %}
-                            <img class="blogimage" src="{{ article.featureimage.url }}" alt="{{ article.title }}">
-                        {% endif %}
-                    </div>
-                    <div>
-                        <div class="pubDate">{{ article.publishdate }}</div>
-                        <h3>{{ article.title }}</h3>
-                        <br>
-                        <!-- {% if article.extract %}
-                            <div class="extract">{{ article.extract }}</div>
-                        {% else %}
-                            <div class="extract">{{ article.content | safe | truncatewords:20 }}</div>
-                        {% endif %}
-                        <br> -->
-                    </div>
-                </a>
-            </article>
-            {% endfor %}
+    <div class="container">
+        <div class="blogpage inner">
+            {% if articles %}
+            <div id="articles">
+                {% for article in articles %}
+                <article>
+                    <a class="articlediv" href="{% url 'core:article' pk=article.id slug=article.slug %}">                    
+                        <div class="image">
+                            {% if article.featureimageURI %}
+                                <img class="blogimage" src="{{ article.featureimageURI }}" alt="{{ article.title }}">
+                            {% else %}
+                                <img class="blogimage" src="{{ article.featureimage.url }}" alt="{{ article.title }}">
+                            {% endif %}
+                        </div>
+                        <div>
+                            <div class="pubDate">{{ article.publishdate }}</div>
+                            <h3>{{ article.title }}</h3>
+                            <br>
+                            <!-- {% if article.extract %}
+                                <div class="extract">{{ article.extract }}</div>
+                            {% else %}
+                                <div class="extract">{{ article.content | safe | truncatewords:20 }}</div>
+                            {% endif %}
+                            <br> -->
+                        </div>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+            {% endif %}
         </div>
-        {% endif %}
     </div>
     
     <!-- <div class="showbtn">
         <button class="loadnext">SHOW MORE</button>
     </div> -->
-</div>
+</main>
 {% endblock page %}

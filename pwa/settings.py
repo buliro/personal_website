@@ -6,9 +6,9 @@ load_dotenv()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # BASE_DIR = Path(__file__).resolve().parent.parent
 # BASE_DIR = "leroybuliro.com"
-SECRET_KEY = os.getenv('pwakey')
+SECRET_KEY = os.getenv('PRIVATE-KEY')
 
-if os.getenv('environment') == "dev":
+if os.getenv('environment') == "development":
     from pwa.settings_dev import *
 else:
     from pwa.settings_prod import *
@@ -63,15 +63,17 @@ WSGI_APPLICATION = 'pwa.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        # 'ENGINE': 'mysql.connector.django',
-        'NAME': os.getenv('MYSQLname'),
-        'USER': os.getenv('MYSQLuser'),
-        'PASSWORD': os.getenv('MYSQLpwd'),
-        'HOST': os.getenv('MYSQLhost'),
-        'PORT': os.getenv('MYSQLport'),
+        # 'ENGINE': 'django.db.backends.mysql',
+        'ENGINE': 'mysql.connector.django',
+        'NAME': os.getenv('DBname'),
+        'USER': os.getenv('DBuser'),
+        'PASSWORD': os.getenv('DBpwd'),
+        'HOST': os.getenv('DBhost'),
+        'PORT': os.getenv('DBport'),
         'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            'sql_mode': "STRICT_TRANS_TABLES",
+            "init_command": "SET default_storage_engine=INNODB",
+            'charset': 'utf8mb4',
         }
     }
 }
@@ -151,7 +153,6 @@ CKEDITOR_CONFIGS = {
 # SMPT Configuration
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_USE_TLS = True
-EMAIL_PORT = 587
-EMAIL_HOST_USER = os.getenv('PWAEmailUser')
-EMAIL_HOST_PASSWORD = os.getenv('PWAEmailPwd')
+EMAIL_PORT = os.getenv('SMPT-PORT')
+EMAIL_HOST_USER = os.getenv('SMPT-USER')
+EMAIL_HOST_PASSWORD = os.getenv('SMPT-PWD')

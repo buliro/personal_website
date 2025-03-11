@@ -117,25 +117,25 @@
             </div>
         </noscript>
         <div class="pagebody">
-            <nav style="backdrop-filter: blur(10px);">
-                <a id="navlogo" href="{% url 'core:home' %}">
-                    <img class="logoimg" src="{% static 'core/media/lbwhite.svg' %}" alt="logo" style="width: auto; height: 14px;">
-                </a>
-                <div class="navmenu">    
-                    {% block navmenu %}
-                    {% endblock navmenu %}
+            <header class="header"">
+                <div class="container container-header">
+                    <a id="navlogo" href="{% url 'core:home' %}">
+                        <img class="logoimg" src="{% static 'core/media/lbwhite.svg' %}" alt="logo" style="width: auto; height: 14px;">
+                    </a>
+                    <nav class="navmenu">    
+                        {% block navmenu %}
+                        {% endblock navmenu %}
+                    </nav>
+                    <button class="btn-cta">
+                        {% if user.is_authenticated %}
+                        <a class="accessbtn" href="{% url 'account:logout' %}">LOG OUT</a>
+                        {% else %}
+                        <a class="accessbtn" href="{% url 'account:auth' %}">LOG IN</a>
+                        {% endif %}
+                    </button>
                 </div>
-                <div class="access">
-                    {% if user.is_authenticated %}
-                    <a class="accessbtn" href="{% url 'account:logout' %}">LOG OUT</a>
-                    {% else %}
-                    <a class="accessbtn" href="{% url 'account:auth' %}">LOG IN</a>
-                    {% endif %}
-                </div>
-                <!-- <div class="menu-btn">
-                    <div class="menu-btn__burger"></div>
-                </div> -->
-            </nav>
+                {#<div class="menu-btn"><div class="menu-btn__burger"></div></div>#}
+            </header>
             
             {% block page %}
             {% endblock page %}
@@ -178,30 +178,33 @@
         </div>
 
         <footer>
-            <div class="disclaimers">
-                <p>Statements on my—websites, social media profiles, presentations, recordings, software, and all other forms of publication 
-                    and media—reflect my personal opinions and do not represent the views and/or policies of my employer(s), past or present, 
-                    or any other organization with which I may be affiliated.{# See my <a style="text-decoration: line-through;" href="#"> legal page </a>to learn about all disclaimers that apply to this site.#}</p>
-            </div>
-
-            <div class="footer">
-                <span>© 2017 - {{current_year}} Leroy Buliro.</span>
-                {% if social %}
-                <div class="socials">
-                    <a href="https://www.twitter.com/leroybuliro/" target="_blank" rel="noreferrer">
-                        <img class="slink" src="{% static 'core/media/x.svg' %}" alt="find leroy on X">
-                    </a>
-                    <a href="https://www.github.com/leroysb/" target="_blank" rel="noreferrer">
-                        <img class="slink" src="{% static 'core/media/github.svg' %}" alt="find leroy on GitHub">
-                    </a>
-                    <a href="https://www.linkedin.com/in/lsbn/" target="_blank" rel="noreferrer">
-                        <img class="slink" src="{% static 'core/media/linkedin.svg' %}" alt="find leroy on LinkedIn">
-                    </a>
+            <div class="container">
+                <div class="container-footer">
+                    <div class="disclaimers">
+                        <p>Statements on my—websites, social media profiles, presentations, recordings, software, and all other forms of publication 
+                            and media—reflect my personal opinions and do not represent the views and/or policies of my employer(s), past or present, 
+                            or any other organization with which I may be affiliated.{# See my <a style="text-decoration: line-through;" href="#"> legal page </a>to learn about all disclaimers that apply to this site.#}<br/>
+                        </p>
+                    </div>
+                    <div class="footer">
+                        <span>© 2017 - {{current_year}} Leroy Buliro.</span>
+                        {% if social %}
+                        <div class="socials">
+                            <a href="https://www.twitter.com/leroybuliro/" target="_blank" rel="noreferrer">
+                                <img class="slink" src="{% static 'core/media/x.svg' %}" alt="find leroy on X">
+                            </a>
+                            <a href="https://www.github.com/leroysb/" target="_blank" rel="noreferrer">
+                                <img class="slink" src="{% static 'core/media/github.svg' %}" alt="find leroy on GitHub">
+                            </a>
+                            <a href="https://www.linkedin.com/in/lsbn/" target="_blank" rel="noreferrer">
+                                <img class="slink" src="{% static 'core/media/linkedin.svg' %}" alt="find leroy on LinkedIn">
+                            </a>
+                        </div>
+                        {% endif %}
+                        <a class="review" onclick="document.getElementById('id01').style.display='block'">send feedback</a>
+                    </div>
                 </div>
-                {% endif %}
-                <a class="review" onclick="document.getElementById('id01').style.display='block'">send feedback</a>
             </div>
-
         </footer>
     </body>
 </html>

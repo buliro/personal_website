@@ -24,10 +24,6 @@
     background-color: #1a1a1a;
 }
 
-.home .inner {
-    padding: 70px 10vw;
-}
-
 .home .title {
     margin: 0;
     line-height: 45px;
@@ -37,6 +33,13 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #818181;
+}
+@media screen and (max-width: 767px) {
+    .home .title {
+        letter-spacing: 1px;
+        font-size: 30px;
+        line-height: 30px;
+    }
 }
 
 .home .sidelink {
@@ -53,8 +56,15 @@
 .home .title-divider {
     width: 70px;
     height: 5px;
-    background-color: #7dba5c;
+    background: var(--gradient-divider);
     margin: 30px 0 50px 0
+}
+@media screen and (max-width: 767px) {
+    .home .title-divider {
+        margin: 15px 0 25px 0;
+        width: 70px;
+        height: 5px;
+    }
 }
 
 .home .inner p {
@@ -79,39 +89,16 @@
     line-height: 20px;
 }
 
-@media screen and (max-width: 767px) {
-    .home .inner {
-        padding: 70px 3vw;
-    }
-
-    .home .title {
-        letter-spacing: 1px;
-        font-size: 30px;
-        line-height: 30px;
-    }
-
-    .home .title-divider {
-        margin: 15px 0 25px 0;
-        width: 70px;
-        height: 5px;
-    }
-}
-
 /* ==========================================================================
    #Log Screen
    ========================================================================== */
 
 .blogpage {
-    padding-top: 48px;
-    margin: 0 7vw 20vh 7vw;
+    padding-top: 50px;
 }
-
-/** For mobile devices **/
-
-@media screen and (max-width: 767px) {
+@media (max-width: 767px) {
     .blogpage {
-        padding-top: 24px;
-        margin: 0 3vw 70px 3vw;
+        padding-top: 20px;
     }
 }
 
@@ -402,7 +389,7 @@
     background-size: cover;
     width: 100%;
     height: 620px;
-    padding: 8vh 10% 200px 10%;
+    padding: 200px 10%;
 }
 
 .pod_header {
@@ -415,7 +402,7 @@
     padding: 10px 20px;
     font-family: Raleway;
     font-size: 50px;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .pod_about {
@@ -425,13 +412,14 @@
     right: 0;
     width: 620px;
     margin-right: 10px;
-    color: #FFFFFF;
+    color: #ffffff;
     text-align: right;
     font-weight: 700;
     font-size: 20px;
     line-height: 1.7rem;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    text-shadow: 2px 2px 2px #000000;
 }
 
 .pod_urls {
