@@ -1,29 +1,41 @@
-version: '3.8'
-
 services:
-  app:
+  lb-web:
     build: .
-    # image: python:3.8.10
-    command: python manage.py runserver 0.0.0.0:8000
+    container_name: django-container
+    command: >
+      sh -c "python manage.py makemigrations && python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
     ports:
       - "8000:8000"
-    working_dir: /usr/src/app
-    volumes:
-      - ./:/usr/src/app
-      - /tmp/app/mysqld:/run/mysqld
+    env_file: 
+      - .env
+    # working_dir: /usr/src/app
     depends_on:
       - mysql
+    networks:
+      - mysql-network
+    volumes:
+      - .:/usr/src/app
   
   mysql:
     image: mysql:8.0
-    volumes:
-      - ./lb-mysql-data:/var/lib/mysql
-      - /tmp/app/mysqld:/var/run/mysqld
+    container_name: mysql8-container
+    restart: always
     ports:
-      - "3307:3307"
+      - "3306:3306"
     environment:
-      - MYSQL_DATABASE=${MYSQLname}
-      - MYSQL_USER=${MYSQLuser}
-      - MYSQL_PASSWORD=${MYSQLpwd}
-      - MYSQL_ROOT_PASSWORD=${MYSQLpwd}
-      - MYSQL_HOST=${MYSQLhost}
+      MYSQL_ROOT_PASSWORD: ${MYSQLpwd}
+      MYSQL_DATABASE: ${DBname}
+      MYSQL_USER: ${DBuser}
+      MYSQL_PASSWORD: ${DBpwd}
+    networks:
+      - mysql-network
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./scripts/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql
+
+networks:
+  mysql-network:
+
+volumes:
+  mysql-data:

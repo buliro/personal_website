@@ -1,51 +1,18 @@
 ![site logo](./core/static/core/media/lbwhite.svg)
 
 # Prerequisites
-* Ubuntu 20.04 LTS
-* Python version 3.8
-* MySQL version 8.0
-* Docker version 24.0.2
+* Docker version 28.0.1
 
 # Installation guide
 
-## Install dependencies:
-### Ubuntu 20.04
-```
-$ (sudo) apt-get install python3-dev default-libmysqlclient-dev build-essential python3-pip python3-setuptools python3-virtualenv 
-```
+## Running the Django app on Docker
+`cd /path/to/project/root`
 
-### Install requirements in a virtual environment
-```
-$ python3 -m venv virtualenv
-$ virtualenv /path/to/venv
-$ source /path/to/venv/bin/activate
-(venv)$ pip install -r requirements.txt
-```
+Make sure you have the file `.env` with the correct value.
 
-## Option 1: Running the Django app locally
+Run the command below to start the app container.
 
-### Setup Website
-#### Create db
-
-`cat setup_mysql.sql | mysql -h localhost -u root -p`
-
-#### Migrate db
-
-`python3 manage.py migrate`
-
-Reach out to one of the collaborators and request for the environment variables. The app will not run without the required environment variables such as the app key.
-
-`cp development.env .env`
-
-### Start development server locally
-
-`python3 manage.py runserver`
-
-## Option 2: Running the Django app on Docker
-In the terminal, change directory to the personal_website directory then run the command below to start the app container.
-
-<!-- `docker compose up -d` -->
-`docker-compose --env-file .env up -d`
+`docker compose --env-file .env up --build -d`
 
 Confirm that the container is running using the ps command
 
@@ -54,8 +21,9 @@ Confirm that the container is running using the ps command
 Output similar to the following should appear.
 
 ```
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                      NAMES
-df784548666d        getting-started     "docker-entrypoint.s…"   2 minutes ago       Up 2 minutes        127.0.0.1:3000->3000/tcp   priceless_mcclintock
+CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS         PORTS                               NAMES
+4266cb3a60bd   personal_website-lb-web   "sh -c 'python manag…"   6 minutes ago   Up 6 minutes   0.0.0.0:8000->8000/tcp              django-container
+f224faa46914   mysql:8.0                 "docker-entrypoint.s…"   6 minutes ago   Up 6 minutes   0.0.0.0:3306->3306/tcp, 33060/tcp   mysql8-container
 ```
 Use the stop command to stop the container. 
 
