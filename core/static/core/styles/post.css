@@ -219,6 +219,7 @@
     border-radius: 8px;
     margin: 6px;
     white-space: nowrap;
+    text-decoration: none;
 }
 .aboutsec {
     margin: 0 20%;
