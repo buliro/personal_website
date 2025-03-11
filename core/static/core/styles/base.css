@@ -114,10 +114,9 @@ h6 {
     font-family: Raleway;
 }
 
-a, a:hover {
+a,
+a:hover {
     text-decoration: none;
-    margin: 0;
-    padding: 0;
 }
 
 .container {
@@ -127,7 +126,6 @@ a, a:hover {
 @media (max-width: var(--max-content-width)) {
     .container {
         width: 100%;
-        /* padding: 0 30px; */
     }
 }
 

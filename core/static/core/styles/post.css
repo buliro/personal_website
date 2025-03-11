@@ -1,28 +1,9 @@
 @font-face {
-    font-family: CrimsonPro;
-    src: url('/static/core/fonts/CrimsonPro-VariableFont.ttf') format('truetype');
-    font-weight: 400;
-}
-@font-face {
-    font-family: Raleway;
-    src: url('/static/core/fonts/Raleway-VariableFont.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-}
-@font-face {
     font-family: Marker;
     src: url('/static/core/fonts/PermanentMarker-Regular.ttf') format('truetype');
     font-weight: 700;
 }
 
-.articlepage {
-    display: flex;
-    flex-direction: column;
-    display: -ms-flexbox;
-    -ms-flex-direction: column;
-    grid-gap: 2rem;
-    margin-bottom: 40px;
-}
 .articlemeta {
     font-size: 15px;
     display: grid;
@@ -52,7 +33,7 @@
 .meta a:hover {
     text-decoration: none;
 }
-.header {
+article .header {
     color: #000;
     font-family: CrimsonPro;
     font-size:48px;
@@ -194,14 +175,14 @@
     font-family: Raleway;
     line-height: 2em;
 }
-.content a, a:hover {
+.content > a, a:hover {
     color: #76cbff;
     font-family: Raleway;
     font-size: 1em;
     line-height: 2em;
     text-decoration: none;
 }
-.content ul, ol {
+.content > ul, ol {
     color: #FFFFFF;
     font-family: Raleway;    
     font-size: 1em;
@@ -367,7 +348,7 @@ textarea {
         padding: 27px 2%;
         grid-gap: 8px;
     }
-    .header {
+    article .header {
         font-size: 30px;
     }
     .category {
@@ -388,7 +369,7 @@ textarea {
         font-size: 7em;
         line-height: 0.7em;
     }
-    .content p, a, a:hover {
+    .content > p, a, a:hover {
         line-height: 1.4em;
         font-size: 17px;
     }
