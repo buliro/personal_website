@@ -25,7 +25,8 @@
         <meta name="docsearch:language" content="en">
         {% block head %}
         {% endblock head %}
-        <link rel="stylesheet" href="{% static 'core/styles/base.css' %}">
+        <link rel="preload" as="style" href="{% static 'core/styles/base.css' %}" fetchpriority="high" onload="this.rel='stylesheet'">
+        {#<link rel="stylesheet" href="{% static 'core/styles/base.css' %}">#}
         <link rel="stylesheet" href="{% static 'core/styles/feedbackModal.css' %}">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
         <script type="application/ld+json">
@@ -119,7 +120,7 @@
         <div class="pagebody">
             <header class="header"">
                 <div class="container container-header">
-                    <a id="navlogo" href="{% url 'core:home' %}">
+                    <a href="{% url 'core:home' %}">
                         <img class="logoimg" src="{% static 'core/media/lbwhite.svg' %}" alt="logo" style="width: auto; height: 14px;">
                     </a>
                     <nav class="navmenu">    
@@ -179,17 +180,21 @@
 
         <footer>
             <div class="container">
-                <div class="container-footer">
-                    <div class="disclaimers">
-                        <p>Statements on my—websites, social media profiles, presentations, recordings, software, and all other forms of publication 
+                <div class="footer-padding  footer-divider">
+                    <div class="footnotes-wrapper">
+                        <p class="footnotes-title-d">Disclaimers</p>
+                        <br>
+                        <p class="footnotes-content-d">Statements on my—websites, social media profiles, presentations, recordings, software, and all other forms of publication 
                             and media—reflect my personal opinions and do not represent the views and/or policies of my employer(s), past or present, 
                             or any other organization with which I may be affiliated.{# See my <a style="text-decoration: line-through;" href="#"> legal page </a>to learn about all disclaimers that apply to this site.#}<br/>
                         </p>
                     </div>
-                    <div class="footer">
-                        <span>© 2017 - {{current_year}} Leroy Buliro.</span>
+                </div>
+                <div class="footer-padding footer-divider">
+                    <div class="footnotes-container footnotes-wrapper">
+                        <a class="footnotes_f" onclick="document.getElementById('id01').style.display='block'">send feedback</a>
                         {% if social %}
-                        <div class="socials">
+                        <div class="footnotes_l">
                             <a href="https://www.twitter.com/leroybuliro/" target="_blank" rel="noreferrer">
                                 <img class="slink" src="{% static 'core/media/x.svg' %}" alt="find leroy on X">
                             </a>
@@ -201,7 +206,7 @@
                             </a>
                         </div>
                         {% endif %}
-                        <a class="review" onclick="document.getElementById('id01').style.display='block'">send feedback</a>
+                        <p class="footnotes_r">© 2017 - {{current_year}} Leroy Buliro.</span>
                     </div>
                 </div>
             </div>

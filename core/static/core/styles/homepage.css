@@ -19,89 +19,142 @@
 /* ==========================================================================
    #Typography
    ========================================================================== */
-   
-.gray-bc {
-    background-color: #1a1a1a;
-}
-
-.home .title {
+.title {
     margin: 0;
     line-height: 45px;
     font-weight: 400;
     font-family: 'Oswald', sans-serif;
-    font-size: 45px;
+    font-size: var(--font-size-xl);
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #818181;
 }
-@media screen and (max-width: 767px) {
-    .home .title {
+@media (max-width: 767px) {
+    .title {
         letter-spacing: 1px;
-        font-size: 30px;
+        font-size: var(--font-size-lg);
         line-height: 30px;
     }
 }
 
-.home .sidelink {
-    color: #7dba5c;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 20px;
-    text-align: right;
-    text-decoration: none;
-    cursor: pointer;
-    float: right;
+.container-title {
+    display: flex;
+    position: relative;
+    width: 100%;
 }
 
-.home .title-divider {
+.sidelink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    position: absolute;
+    left: 90%;
+    top: 50%;
+}
+@media (max-width: 1240px) {
+    .sidelink {
+        left: 85%;
+    }
+}
+@media (max-width: 830px) {
+    .sidelink {
+        left: 80%;
+    }
+}
+@media (max-width: 660px) {
+    .sidelink {
+        left: 75%;
+    }
+}
+@media (max-width: 533px) {
+    .sidelink {
+        left: 70%;
+    }
+}
+@media (max-width: 417px) {
+    .sidelink {
+        left: 66%;
+    }
+}
+
+.sidelink > span {
+    color: var(--primary-color-green);
+    font-weight: 700;
+    font-size: var(--font-size-md);
+    line-height: 20px;
+    text-align: right;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Arrow base (horizontal line) */
+.arrow {
+    position: relative;
+    display: inline-block;
+    width: 37px;
+    height: 3px;
+    background-color: var(--primary-color-green);
+    border-radius: 3px;
+    transition: width 0.3s ease-in-out;
+}
+
+/* Arrowhead (diagonal lines) */
+.arrow::before,
+.arrow::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 3px;
+    background-color: var(--primary-color-green);
+    border-radius: 3px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.arrow::before {
+    top: 0;
+    right: 0;
+    transform: translateX(2px) rotate(45deg);
+    transform-origin: right center;
+
+}
+
+.arrow::after {
+    top: 0;
+    right: 0;
+    transform: translateX(2px) rotate(-45deg);
+    transform-origin: right center;
+}
+
+/* Hover effect - extend arrow to the right */
+.sidelink:hover .arrow {
+    width: 42px; /* Extend the arrow shaft */
+}
+
+.sidelink:hover .arrow::before,
+.sidelink:hover .arrow::after {
+    transform: translateX(3px) rotate(45deg); /* Move right while maintaining angle */
+}
+
+.sidelink:hover .arrow::after {
+    transform: translateX(3px) rotate(-45deg); /* Move right while maintaining angle */
+}
+
+
+
+.title-divider {
     width: 70px;
     height: 5px;
     background: var(--gradient-divider);
     margin: 30px 0 50px 0
 }
 @media screen and (max-width: 767px) {
-    .home .title-divider {
+    .title-divider {
         margin: 15px 0 25px 0;
         width: 70px;
         height: 5px;
     }
 }
-
-.home .inner p {
-    /* color: #818181; */
-    color: #FFFFFF;
-    font-size: 14px;
-    line-height: 20px;
-}
-
-.home .inner a {
-    text-decoration: none;
-    color: #7dba5c;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 20px;
-}
-
-.home .inner a:hover {
-    text-decoration: underline;
-    color: #7dba5c;
-    font-size: 14px;
-    line-height: 20px;
-}
-
-/* ==========================================================================
-   #Log Screen
-   ========================================================================== */
-
-.blogpage {
-    padding-top: 50px;
-}
-@media (max-width: 767px) {
-    .blogpage {
-        padding-top: 20px;
-    }
-}
-
 /* ==========================================================================
    #Log Screen: Feature
    ========================================================================== */
@@ -114,8 +167,12 @@
     display: -ms-grid;
     -ms-grid-columns: 1fr;
     display: -webkit-grid;
-    -webkit-grid-template-columns: 1fr;
-    
+    -webkit-grid-template-columns: 1fr;   
+}
+@media (max-width: 767px) {
+    .featured {
+        margin: 0 0 34px 0;
+    }
 }
 
 .featuredsec {
@@ -130,6 +187,17 @@
     grid-gap: 22px;
     cursor: pointer;
     color: #FFFFFF;
+}
+@media (max-width: 767px) {
+    .featuredsec {
+        display: flex;
+        flex-direction: column;
+        display: -ms-flexbox;
+        -ms-flex-direction: column;
+        display: -webkit-flex;
+        -webkit-flex-direction: column;
+        gap: 17px;
+    }
 }
 
 .featuredsec .image {
@@ -164,6 +232,11 @@
     -webkit-justify-content: space-around;
     text-align: left;
 }
+@media (max-width: 767px) {
+    .featuredmeta {
+        margin: 0 4px;
+    }
+}
 
 .meta {
     display: flex;
@@ -173,6 +246,11 @@
     display: -webkit-flex;
     -webkit-flex-direction: column;
     gap: 22px;
+}
+@media (max-width: 767px) {
+    .meta {
+        gap: 10px;
+    }
 }
 
 .meta .category {
@@ -184,12 +262,16 @@
     font-weight: 400;
     text-transform: uppercase;
 }
+@media (max-width: 767px) {
+    .meta .category {
+        font-size: 13px;
+    }
+}
 
 .meta h1 {
-    font-size: 32px;
-    color: #FFFFFF;
+    font-size: var(--font-size-lg);
     font-family: CrimsonPro;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .featuredsec:hover h1 {
@@ -197,16 +279,14 @@
 }
 
 .meta .extract {
-    color: #EDEDED;
     font-family: Raleway;
-    font-size: 14px;
+    font-size: var(--font-size-md);
     font-weight: 400;
     text-decoration: none;
+    color: #767676;
 }
 
 .meta .extract:hover {
-    font-size: 14px;
-    font-weight: 400;
     text-decoration: none;
 }
 
@@ -216,36 +296,7 @@
     font-size: 14px;
     font-weight: 400;
 }
-
-/** For mobile devices **/
-
-@media screen and (max-width: 767px) {
-
-    .featured {
-        margin: 0 0 34px 0;
-    }
-
-    .featuredsec {
-        display: flex;
-        flex-direction: column;
-        display: -ms-flexbox;
-        -ms-flex-direction: column;
-        display: -webkit-flex;
-        -webkit-flex-direction: column;
-        gap: 17px;
-    }
-
-    .featuredmeta {
-        margin: 0 4px;
-    }
-
-    .meta {
-        gap: 10px;
-    }
-    .meta .category {
-        font-size: 13px;
-    }
-
+@media (max-width: 767px) {
     .meta .extra {
         font-size: 13px;
     }
@@ -264,6 +315,15 @@
     -webkit-grid-template-columns: 1fr 1fr 1fr 1fr;
     grid-gap: 22px;
 }
+@media (max-width: 767px) {
+    .posts {
+        grid-template-columns: 1fr;
+        -ms-grid-columns: 1fr;
+        -webkit-grid-template-columns: 1fr;
+        grid-gap: 22px;
+        margin: 0 4px;
+    }
+}
 
 .articlediv {
     display: -ms-grid;
@@ -276,6 +336,13 @@
     color: #FFFFFF;
     text-decoration: none;
     cursor: pointer;
+}
+@media (max-width: 767px) {
+    .articlediv {
+        grid-template-columns: 1fr 2fr;
+        -ms-grid-columns: 1fr 2fr;
+        -webkit-grid-template-columns: 1fr 2fr;
+    }
 }
 
 .articlediv:hover {
@@ -313,13 +380,23 @@
     font-family: CrimsonPro;
     text-align: center;
 }
+@media (max-width: 767px) {
+    .posts h2 {
+        text-align: left;
+    }
+}
 
 .posts .extract {
     font-family: Raleway;
     font-size: 14px;
     line-height: 1.2rem;
-    color: #EDEDED;
+    color: #767676;
     text-align: center;
+}
+@media (max-width: 767px) {
+    .posts .extract {
+        text-align: left;
+    }
 }
 
 .showbtn {
@@ -343,34 +420,6 @@
     font-weight: bold;
     border-radius: 8px;
     padding: 1% 4%;
-}
-
-
-/** For mobile devices **/
-
-@media screen and (max-width: 767px) {
-
-    .posts {
-        grid-template-columns: 1fr;
-        -ms-grid-columns: 1fr;
-        -webkit-grid-template-columns: 1fr;
-        grid-gap: 22px;
-        margin: 0 4px;
-    }
-
-    .articlediv {
-        grid-template-columns: 1fr 2fr;
-        -ms-grid-columns: 1fr 2fr;
-        -webkit-grid-template-columns: 1fr 2fr;
-    }
-
-    .posts h2 {
-        text-align: left;
-    }
-
-    .posts .extract {
-        text-align: left;
-    }
 }
 
 /* ==========================================================================

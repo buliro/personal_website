@@ -19,11 +19,15 @@
 <main>
     <div class="container">
         <div class="home">
-            <div id="logs" class="blogpage inner">
-                <div class="title">LOGS</div>
-                <a class="sidelink" href="{% url 'core:blog' %}" >See all >></a>
+            <div id="logs" class="inner">
+                <div class="container-title">
+                    <div class="title">LOGS</div>
+                    <a class="sidelink" href="{% url 'core:blog' %}" >
+                        <span>View all</span>
+                        <div class="arrow"></div>
+                    </a>
+                </div>
                 <div class="title-divider"></div>
-        
                 {% if featured %}
                 <section class="featured">
                     <a class="featuredsec" href="{% url 'core:article' pk=featured.id slug=featured.slug %}">                    
@@ -41,7 +45,7 @@
                                 </div>
                                 <h1>{{ featured.title }}</h1>
                                 {% if featured.extract %}
-                                <p class="extract" style="font-size: 14px;">{{ featured.extract  }}</p>
+                                <p class="extract">{{ featured.extract  }}</p>
                                 {% else %}
                                 <p class="extract">{{ featured.content | safe | truncatewords:24 }}</p>
                                 {% endif %}
@@ -99,7 +103,7 @@
                 </section>        
             </div>
         
-            <div id="projects" class="inner gray-bc">
+            <div id="projects" class="inner">
                 <div class="title">PROJECTS & DEMOS</div>
                 <div class="title-divider"></div>
                 <p>This section showcases a collection of systems and projects that Leroy has dedicated his efforts to over the years. By clicking on a specific entry, marked for your convenience, you can delve into comprehensive information about the respective project. This includes detailed descriptions, related papers, video demonstrations, and additional resources, offering you a deeper understanding.</p>
