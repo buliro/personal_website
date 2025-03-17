@@ -278,16 +278,18 @@
     text-decoration: underline;
 }
 
-.meta .extract {
+.extract {
     font-family: Raleway;
     font-size: var(--font-size-md);
     font-weight: 400;
     text-decoration: none;
     color: #767676;
+    text-align: center;
 }
-
-.meta .extract:hover {
-    text-decoration: none;
+@media (max-width: 767px) {
+    .extract {
+        text-align: left;
+    }
 }
 
 .meta .extra {
@@ -382,19 +384,6 @@
 }
 @media (max-width: 767px) {
     .posts h2 {
-        text-align: left;
-    }
-}
-
-.posts .extract {
-    font-family: Raleway;
-    font-size: 14px;
-    line-height: 1.2rem;
-    color: #767676;
-    text-align: center;
-}
-@media (max-width: 767px) {
-    .posts .extract {
         text-align: left;
     }
 }
