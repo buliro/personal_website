@@ -1,6 +1,5 @@
 import os
 from dotenv import load_dotenv
-from pathlib import Path
 load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -121,8 +120,13 @@ MESSAGE_STORAGE = 'django.contrib.messages.storage.fallback.FallbackStorage'
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 # STATICFILES_DIRS = [ os.path.join(BASE_DIR, 'static_cdn'), ]
+
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media_cdn')
+MEDIA_ROOT = os.path.join("../", 'media')
+MEDIA_DIRS = [ 
+    os.path.join(BASE_DIR, 'media_cdn')
+    ]
+
 TEMP = os.path.join(BASE_DIR, 'media_cdn/temp')
 
 # AmazonS3 configurations
@@ -152,7 +156,7 @@ CKEDITOR_CONFIGS = {
 
 # SMPT Configuration
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST = os.getenv('SMPT-HOST')
 EMAIL_PORT = os.getenv('SMPT-PORT')
 EMAIL_HOST_USER = os.getenv('SMPT-USER')
 EMAIL_HOST_PASSWORD = os.getenv('SMPT-PWD')
