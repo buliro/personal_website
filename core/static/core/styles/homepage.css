@@ -429,33 +429,22 @@ p {
    #Music Screen
    ========================================================================== */
 
-video {
-    width: 100%;
-    height: auto;
-}
-#music video {
-    margin-bottom: 10px;
-}
 .music_img-container {
-    overflow-x: auto; /* Enable horizontal scrolling */
-    scroll-snap-type: x mandatory; /* Enable scroll snapping */
-    display: flex;
-    gap: 10px;
+    width: 100%;
 }
 
 .img-container {
-    scroll-snap-align: start; /* Snap each image to the start of the container */
-    flex: 0 0 auto; /* Prevent images from shrinking */
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-gap: 10px;
+    width: 100%;
 }
 
 .img-container img {
-    width: auto; /* Adjust image width as needed */
-    height: 400px; /* Maintain aspect ratio */
+    width: 100%;
+    height: auto;
 }
 
-@media (max-width: 767px) {
-    .img-container img {
-        width: auto; /* Adjust image width as needed */
-        height: 200px; /* Maintain aspect ratio */
-    }
+.img-container img:nth-child(5) {
+    grid-column: 1 / span 2;
 }
