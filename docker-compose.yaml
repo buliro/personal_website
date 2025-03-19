@@ -1,41 +1,61 @@
+name: leroybuliro
+
 services:
-  lb-web:
+  webapp:
     build: .
-    container_name: django-container
+    container_name: lb-django-app
+    restart: always
     command: >
       sh -c "python manage.py makemigrations && python manage.py migrate &&
              python manage.py runserver 0.0.0.0:8000"
     ports:
-      - "8000:8000"
-    env_file: 
-      - .env
-    # working_dir: /usr/src/app
+      - name: web
+        target: 8000
+        host_ip: 127.0.0.1
+        published: 8080
+        protocol: tcp
+        app_protocol: http
+        mode: host
+    environment:
+      PRIVATE-KEY: ${PRIVATE-KEY}
+      ENVIRONMENT: ${ENVIRONMENT}
+      DBhost: ${DBhost}
+      DBport: ${DBport}
+      DBuser: ${DBuser}
+      DBpwd: ${DBpwd}
+      DBname: ${DBname}
     depends_on:
       - mysql
     networks:
-      - mysql-network
+      - lb-backend-network
     volumes:
       - .:/usr/src/app
   
   mysql:
-    image: mysql:8.0
-    container_name: mysql8-container
+    image: mysql:9.2.0
+    container_name: lb-mysql-primary
     restart: always
     ports:
-      - "3306:3306"
+      - name: db
+        target: 33060
+        host_ip: 127.0.0.1
+        published: ${DBport}
+        protocol: tcp
+        app_protocol: http
+        mode: bridge
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQLpwd}
       MYSQL_DATABASE: ${DBname}
       MYSQL_USER: ${DBuser}
       MYSQL_PASSWORD: ${DBpwd}
     networks:
-      - mysql-network
+      - lb-backend-network
     volumes:
       - mysql-data:/var/lib/mysql
       - ./scripts/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql
 
 networks:
-  mysql-network:
+  lb-backend-network:
 
 volumes:
   mysql-data:

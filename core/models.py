@@ -71,7 +71,7 @@ class Stat(models.Model):
 
 class Article(models.Model):
     id = models.BigAutoField(primary_key=True)
-    featureimage = models.ImageField(upload_to='core/article/%Y/%m/')
+    featureimage = models.ImageField(upload_to='blog/article/%Y/%m/', blank=True, null=True)
     featureimageURI = models.URLField(blank=True, null=True)
     title = models.CharField(max_length=500)
     slug = models.CharField(max_length=500)
