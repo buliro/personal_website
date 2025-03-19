@@ -5,7 +5,8 @@
 <title>Logs | Leroy Buliro</title>
 <meta name="description" content="Logs by Leroy Buliro">
 <meta name="keyword" content="Tech, Kenya, Nairobi, booze, travel, nightlife, food, lifestyle, culture">
-<link rel="stylesheet" href="{% static 'core/styles/blog.css' %}">
+{#<link rel="stylesheet" href="{% static 'core/styles/blog.css' %}">#}
+<link rel="preload" as="style" href="{% static 'core/styles/blog.css' %}" fetchpriority="high" onload="this.rel='stylesheet'">
 {% endblock head %}
 
 {% block navmenu %}

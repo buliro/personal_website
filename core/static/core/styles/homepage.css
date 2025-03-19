@@ -2,7 +2,7 @@
 ----------------------------------
 
         Name: homepage.css
-        Version: 3
+        Version: 4
 
 ----------------------------------
 
@@ -10,20 +10,20 @@
         
         #Reset
         #Typography
-        #Log Screen
-        #Log Screen: Feature
-        #Log Screen: Posts
-        #Podcast Screen
+        # Blog Section
+        # Blog Section: Posts
+        # Podcast Section
         #Music Screen
 
 /* ==========================================================================
    #Typography
    ========================================================================== */
+
 .title {
     margin: 0;
     line-height: 45px;
     font-weight: 400;
-    font-family: 'Oswald', sans-serif;
+    font-family: CrimsonPro;
     font-size: var(--font-size-xl);
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -32,15 +32,38 @@
 @media (max-width: 767px) {
     .title {
         letter-spacing: 1px;
-        font-size: var(--font-size-lg);
+        /* font-size: var(--font-size-lg); */
         line-height: 30px;
     }
 }
 
+.title-divider {
+    width: 70px;
+    height: 5px;
+    background: var(--gradient-divider);
+    margin: 30px 0 50px 0
+}
+@media screen and (max-width: 767px) {
+    .title-divider {
+        /* margin: 15px 0 25px 0; */
+        width: 70px;
+        height: 5px;
+    }
+}
+
+p {
+    font-size: var(--font-size-md);
+}
+
+/* ==========================================================================
+   # Blog Section
+   ========================================================================== */
+
 .container-title {
     display: flex;
-    position: relative;
     width: 100%;
+    justify-content: space-between;
+    margin-right: 8px;
 }
 
 .sidelink {
@@ -48,34 +71,6 @@
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    position: absolute;
-    left: 90%;
-    top: 50%;
-}
-@media (max-width: 1240px) {
-    .sidelink {
-        left: 85%;
-    }
-}
-@media (max-width: 830px) {
-    .sidelink {
-        left: 80%;
-    }
-}
-@media (max-width: 660px) {
-    .sidelink {
-        left: 75%;
-    }
-}
-@media (max-width: 533px) {
-    .sidelink {
-        left: 70%;
-    }
-}
-@media (max-width: 417px) {
-    .sidelink {
-        left: 66%;
-    }
 }
 
 .sidelink > span {
@@ -88,336 +83,240 @@
     white-space: nowrap;
 }
 
-/* Arrow base (horizontal line) */
-.arrow {
-    position: relative;
-    display: inline-block;
-    width: 37px;
-    height: 3px;
-    background-color: var(--primary-color-green);
-    border-radius: 3px;
-    transition: width 0.3s ease-in-out;
-}
-
-/* Arrowhead (diagonal lines) */
-.arrow::before,
-.arrow::after {
-    content: "";
-    position: absolute;
-    width: 18px;
-    height: 3px;
-    background-color: var(--primary-color-green);
-    border-radius: 3px;
+.arrow-svg {
+    width: 30px;
+    height: 20px;
+    fill: none;
+    stroke: var(--primary-color-green);
+    stroke-linecap: round;
+    stroke-linejoin: round;
     transition: transform 0.3s ease-in-out;
 }
 
-.arrow::before {
-    top: 0;
-    right: 0;
-    transform: translateX(2px) rotate(45deg);
-    transform-origin: right center;
-
+.arrow-line {
+    stroke-width: 2;
 }
 
-.arrow::after {
-    top: 0;
-    right: 0;
-    transform: translateX(2px) rotate(-45deg);
-    transform-origin: right center;
+.arrow-arm {
+    stroke-width: 2;
 }
 
-/* Hover effect - extend arrow to the right */
-.sidelink:hover .arrow {
-    width: 42px; /* Extend the arrow shaft */
-}
-
-.sidelink:hover .arrow::before,
-.sidelink:hover .arrow::after {
-    transform: translateX(3px) rotate(45deg); /* Move right while maintaining angle */
-}
-
-.sidelink:hover .arrow::after {
-    transform: translateX(3px) rotate(-45deg); /* Move right while maintaining angle */
-}
-
-
-
-.title-divider {
-    width: 70px;
-    height: 5px;
-    background: var(--gradient-divider);
-    margin: 30px 0 50px 0
-}
-@media screen and (max-width: 767px) {
-    .title-divider {
-        margin: 15px 0 25px 0;
-        width: 70px;
-        height: 5px;
-    }
-}
-/* ==========================================================================
-   #Log Screen: Feature
-   ========================================================================== */
-
-.featured {
-    margin: 0 0 30px 0;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    display: -ms-grid;
-    -ms-grid-columns: 1fr;
-    display: -webkit-grid;
-    -webkit-grid-template-columns: 1fr;   
-}
-@media (max-width: 767px) {
-    .featured {
-        margin: 0 0 34px 0;
-    }
-}
-
-.featuredsec {
-    border: none;
-    text-decoration: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    display: -ms-grid;
-    -ms-grid-columns: 1fr 1fr;
-    display: -webkit-grid;
-    -webkit-grid-template-columns: 1fr 1fr;
-    grid-gap: 22px;
-    cursor: pointer;
-    color: #FFFFFF;
-}
-@media (max-width: 767px) {
-    .featuredsec {
-        display: flex;
-        flex-direction: column;
-        display: -ms-flexbox;
-        -ms-flex-direction: column;
-        display: -webkit-flex;
-        -webkit-flex-direction: column;
-        gap: 17px;
-    }
-}
-
-.featuredsec .image {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    object-position: center;
-    -ms-grid-row-span: 1;
-    grid-row-end: span 1;
-    aspect-ratio: 3 / 2;
-    -webkit-aspect-ratio: 3 / 2;
-    -moz-aspect-ratio: 3 / 2;
-    -ms-aspect-ratio: 3 / 2;
-    -o-aspect-ratio: 3 / 2;
-    overflow: hidden;
-}
-
-.featuredsec .blogimage {
-    width: 100%;
-    height: 100%;
-}
-
-.featuredmeta {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    display: -ms-flexbox;
-    -ms-flex-direction: column;
-    -ms-flex-pack: justify;
-    display: -webkit-flex;
-    -webkit-flex-direction: column;
-    -webkit-justify-content: space-around;
-    text-align: left;
-}
-@media (max-width: 767px) {
-    .featuredmeta {
-        margin: 0 4px;
-    }
-}
-
-.meta {
-    display: flex;
-    flex-direction: column;
-    display: -ms-flexbox;
-    -ms-flex-direction: column;
-    display: -webkit-flex;
-    -webkit-flex-direction: column;
-    gap: 22px;
-}
-@media (max-width: 767px) {
-    .meta {
-        gap: 10px;
-    }
-}
-
-.meta .category {
-    display: inline-block;
-    border-bottom: 2px #EDEDED solid;
-    color: #ededed;
-    font-family: CrimsonPro;
-    font-size: 18px;
-    font-weight: 400;
-    text-transform: uppercase;
-}
-@media (max-width: 767px) {
-    .meta .category {
-        font-size: 13px;
-    }
-}
-
-.meta h1 {
-    font-size: var(--font-size-lg);
-    font-family: CrimsonPro;
-    font-weight: 700;
-}
-
-.featuredsec:hover h1 {
-    text-decoration: underline;
-}
-
-.extract {
-    font-family: Raleway;
-    font-size: var(--font-size-md);
-    font-weight: 400;
-    text-decoration: none;
-    color: #767676;
-    text-align: center;
-}
-@media (max-width: 767px) {
-    .extract {
-        text-align: left;
-    }
-}
-
-.meta .extra {
-    color: #EDEDED;
-    font-family: CrimsonPro;
-    font-size: 14px;
-    font-weight: 400;
-}
-@media (max-width: 767px) {
-    .meta .extra {
-        font-size: 13px;
-    }
+.sidelink:hover .arrow-svg {
+    transform: translateX(4px);
 }
 
 /* ==========================================================================
-   #Log Screen: Posts
+   # Blog Section: Posts
    ========================================================================== */
 
 .posts {
-    display: -ms-grid;
-    -ms-grid-columns: 1fr 1fr 1fr 1fr;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
     display: -webkit-grid;
-    -webkit-grid-template-columns: 1fr 1fr 1fr 1fr;
-    grid-gap: 22px;
+    display: -ms-grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    -webkit-grid-template-columns: 1fr 1fr 1fr;
+    -ms-grid-columns: 1fr 1fr 1fr;
+    grid-gap: 60px 80px;
+}
+@media (max-width: 1180px) {
+    .posts {
+        grid-template-columns: 1fr 1fr;
+        -webkit-grid-template-columns: 1fr 1fr;
+        -ms-grid-columns: 1fr 1fr;
+        grid-gap: 60px 40px;
+    }
 }
 @media (max-width: 767px) {
     .posts {
         grid-template-columns: 1fr;
-        -ms-grid-columns: 1fr;
         -webkit-grid-template-columns: 1fr;
-        grid-gap: 22px;
-        margin: 0 4px;
+        -ms-grid-columns: 1fr;
+        grid-gap: 60px;
     }
 }
 
-.articlediv {
-    display: -ms-grid;
+.article {
     display: grid;
-    -ms-grid-columns: 1fr;
-    grid-template-columns: 1fr;
     display: -webkit-grid;
+    display: -ms-grid;
+    grid-template-columns: 1fr;
     -webkit-grid-template-columns: 1fr;
+    -ms-grid-columns: 1fr;
     grid-gap: 10px;
-    color: #FFFFFF;
-    text-decoration: none;
     cursor: pointer;
+    position: relative;
 }
 @media (max-width: 767px) {
-    .articlediv {
+    .article {
         grid-template-columns: 1fr 2fr;
-        -ms-grid-columns: 1fr 2fr;
         -webkit-grid-template-columns: 1fr 2fr;
+        -ms-grid-columns: 1fr 2fr;
+        grid-gap: 20px;
     }
 }
 
-.articlediv:hover {
-    color: #FFFFFF;
+.article:hover {
+    color: var(--color-white);
     text-decoration: none;
 }
 
-.articlediv:hover h2 {
-    text-decoration: underline;
-}
-
-.articlediv .image {
+.img-box {
     object-fit: fill;
     object-position: center;
-    aspect-ratio: 1 / 1;
-    -webkit-aspect-ratio: 1 / 1;
-    -moz-aspect-ratio: 1 / 1;
-    -ms-aspect-ratio: 1 / 1;
-    -o-aspect-ratio: 1 / 1;
     overflow: hidden;
+    border-radius: 14px;
+}
+@media (max-width: 767px) {
+    .img-box {
+        aspect-ratio: 1 / 1;
+        border-radius: 8px;
+    }
 }
 
-.articlediv .blogimage {
+.article .blogimage {
     height: 100%;
+    width: 100%;
+    object-fit: cover;
     transform: scale(1);
     transition: 700ms ease-in-out;
 }
 
-.articlediv:hover .blogimage {
-    transform: scale(1.2);
+.article:hover .blogimage {
+    transform: scale(1.1);
 }
 
-.posts h2 {
-    color: #FFFFFF;
-    font-family: CrimsonPro;
-    text-align: center;
+.txt-box {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: #000000b3;
+    padding: 20px;
+    border-radius: 0 0 14px 14px;
 }
 @media (max-width: 767px) {
-    .posts h2 {
-        text-align: left;
+    .txt-box {
+        position: relative;
+        background: none;
+        padding: 0;
+        border-radius: 0;
     }
 }
 
-.showbtn {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    display: -ms-flexbox;
-    -ms-flex-pack: center;
-    display: -webkit-flex;
-    -webkit-justify-content: center;
-    padding: 20px 0 30px;
+.article-category,
+.article-extract {
+    display: none;
 }
 
-.loadnext {
+@media (max-width: 767px) {
+    .article-title {
+        font-size: var(--font-size-md);
+    }
+}
+
+.posts .article:nth-child(1) {
+    grid-column: 1 / span 2;
+    width: 100%;
+}
+@media (max-width: 767px) {
+    .posts .article:nth-child(1) {
+        grid-column: 1;
+        grid-template-columns: 1fr;
+        -webkit-grid-template-columns: 1fr;
+        -ms-grid-columns: 1fr;
+    }
+    .posts .article:nth-child(1) .img-box {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+.posts .article:nth-child(1) .blogimage {
+    transform: none;
+    transition: none;
+}
+
+.posts .article:nth-child(1) .txt-box{
+    width: 50%;
+    left: 0;
+    bottom: 0;
+    background-color: var(--color-white);
+    border-radius: 14px;
+    color: var(--color-black);
+    text-align: left;
+    padding: 20px;
+    margin: 30px;
+}
+@media (max-width: 1180px) {
+    .posts .article:nth-child(1) .txt-box {
+        min-width: 70%;
+        margin: 20px;
+    }
+}
+@media (max-width: 767px) {
+    .posts .article:nth-child(1) .txt-box {
+        width: 100%;
+        background-color: transparent;
+        border-radius: none;
+        color: var(--color-white);
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.posts .article:nth-child(1) .article-category {
+    display: block;
+    color: var(--primary-color-barely-black);
+    text-align: left;
     font-family: Raleway;
-    border: 1px #016170 solid;
-    background-color: #000;
-    color: #fff;
-    cursor: pointer;
-    font-size: small;
-    font-weight: bold;
-    border-radius: 8px;
-    padding: 1% 4%;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+@media (max-width: 767px) {
+    .posts .article:nth-child(1) .article-category {
+        color: var(--primary-color-barely-white);
+        font-size: var(--font-size-sm);
+    }
+}
+
+.posts .article:nth-child(1) .article-title {
+    color: var(--color-black);
+    text-align: left;
+}
+@media (max-width: 767px) {
+    .posts .article:nth-child(1) .article-title {
+        color: var(--color-white);
+    }
+}
+
+.posts .article:nth-child(1):hover .article-title {
+    text-decoration: underline;
+}
+
+.posts .article:nth-child(1) .article-extract {
+    display: block;
+    font-size: var(--font-size-md);
+    text-decoration: none;
+    color: #767676;
+}
+@media (max-width: 767px) {
+    .posts .article:nth-child(1) .article-extract {
+        font-size: var(--font-size-sm);
+    }
 }
 
 /* ==========================================================================
-   #Podcast Screen
+   # Podcast Section
    ========================================================================== */
 
 .pod_section {
-    margin: 0 8% 70px 0;
+    margin: 100px 100px 100px 0;
     position: relative;
+}
+@media (max-width: 767px) {
+    .pod_section {
+        margin: 100px 50px 100px 0;
+    }
 }
 
 .pod_section section {
@@ -435,12 +334,8 @@
     z-index: 2;
     top: 10%;
     right: 0;
-    background-color: #000000;
-    color: #FFFFFF;
-    padding: 10px 20px;
-    font-family: Raleway;
-    font-size: 50px;
-    font-weight: 700;
+    background-color: var(--color-black);
+    padding: 20px;
 }
 
 .pod_about {
@@ -503,11 +398,8 @@
 /** For mobile devices **/
 
 @media (max-width: 767px) {
-
     .pod_header {
-        padding: 10px 20px;
-        font-size: 30px;
-        top: 24%;
+        top: 10%;
     }
 
     .pod_about {
@@ -536,6 +428,7 @@
 /* ==========================================================================
    #Music Screen
    ========================================================================== */
+
 video {
     width: 100%;
     height: auto;

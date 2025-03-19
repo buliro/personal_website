@@ -2,7 +2,7 @@
 ----------------------------------
 
         Name: base.css
-        Version: 3
+        Version: 4
 
 ----------------------------------
 
@@ -38,7 +38,7 @@
     --font-size-md: 1.125rem;
     --font-size-lg: 2.25rem;
     --font-size-xl: 3.5rem;
-    --font-size-xxl: 4rem;
+    --font-size-2xl: 4rem;
 
     --gradient-divider: linear-gradient(90deg, var(--primary-color-green) 50%, var(--primary-color-blue) 80%);
     
@@ -281,67 +281,68 @@ a:hover {
    #Footer
    ========================================================================== */
 
-footer {
-    background-color: transparent;
-}
-
 .footer-divider {
     border-top: 2px var(--color-white) solid;
 }
 
-/* @keyframes pulse {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.4);
-    }
-    100% {
-        transform: scale(1);
+.footnotes_l {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.footnotes_l > ul{
+    list-style-type: none;
+    padding: 0;
+}
+
+.footnotes_l > ul > li {
+    display: inline;
+    padding: 0 20px 0 0;
+}
+@media (max-width: 767px) {
+    .footnotes_l > ul > li {
+        display: block;
+        padding: 0;
     }
 }
 
-@keyframes acid {
-    0% {
-        background-color: #db8d18;;
-    }
-    50% {
-        background-color: #15da46;
-    }
-    100% {
-        background-color: #168dd9;
-    }
-} */
-
-/* footer .review {
-    position: absolute;
-    right: 3%;
-    top: -15px;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    animation: pulse 3s infinite, acid 3s infinite ease-in-out;
-    animation-delay: 0.5s, 0.5s;
+.footnotes_l > ul > li > a {
+    color: var(--color-white);
+    font-family: CrimsonPro;
+    font-size: var(--font-size-xl);
+    text-decoration: none;
 }
 
-footer .review img {    
-    width: 30px;
-    height: auto;
-    padding: 4px;
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-} */
+.footnotes_s {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: -ms-flexbox;
+    -ms-flex-align: center;
+    -ms-flex-pack: center;
+    display: -webkit-flex;
+    -webkit-align-items: center;
+    -webkit-justify-content: center;
+    gap: 17px;
+}
 
-.footnotes-title-d {
+.footnotes_s > a, a:hover {
+    text-decoration: none;
+}
+
+.footnotes_s .slink {
+    width: 24px;
+    height: 24px;
+}
+
+.footnotes_d-title {
     font-family: CrimsonPro;
     color: var(--color-white);
     font-size: var(--font-size-md);
 }
 
-.footnotes-content-d {
+.footnotes_d-content {
     font-family: CrimsonPro;
     color: #848387;
     font-size: var(--font-size-md);
@@ -364,70 +365,21 @@ footer .review img {
 
 .footnotes_r {
     font-family: CrimsonPro;
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-base);
     text-align: center;
     color: var(--color-white);
     text-decoration: none;
 }
 
-.footnotes_l {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    display: -ms-flexbox;
-    -ms-flex-align: center;
-    -ms-flex-pack: center;
-    display: -webkit-flex;
-    -webkit-align-items: center;
-    -webkit-justify-content: center;
-    gap: 17px;
-}
-
-.footnotes_l > a, a:hover {
-    text-decoration: none;
-}
-
-.footnotes_l .slink {
-    width: 14px;
-    height: 14px;
-}
-
 .footnotes_f {
+    font-family: CrimsonPro;
     color: var(--primary-color-blue);
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-base);
     text-decoration: none;
     cursor: pointer;
 }
 .footnotes_f:hover {
     text-decoration: underline;
-}
-
-@media screen and (max-width: 767px) {
-    .sform {
-        padding: 0 2%;
-    }
-
-    .sform p {
-        max-width: 100%;
-    }
-
-    .sform form {
-        flex-direction: column;
-        -ms-flex-direction: column;
-        -webkit-flex-direction: column;
-    }
-
-    .sfEmail {
-        font-size: 14px;
-        width: 100%;
-        padding: 8px 10px;
-    }
-
-    .sfButton {
-        font-size: 14px;
-        width: 100%;
-        padding: 8px 10px;
-    }
 }
 
 /* ==========================================================================

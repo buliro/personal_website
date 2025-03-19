@@ -1,3 +1,24 @@
+/*
+----------------------------------
+
+        Name: homepage.css
+        Version: 3
+
+----------------------------------
+
+        Table of Contents
+        
+        #Reset
+        # Typography
+        # Banner section
+        # Post section
+        # Credits section
+        # Comment section
+
+/* ==========================================================================
+   #Typography
+   ========================================================================== */
+
 @font-face {
     font-family: Marker;
     src: url('/static/core/fonts/PermanentMarker-Regular.ttf') format('truetype');
@@ -238,7 +259,7 @@
     grid-gap: 2em;
 }
 .aboutsec .header {
-    font-family: CrimsonPro;
+    font-family: Marker;
     font-size: 2rem;
     line-height: 3rem;
     color: #92a1a6;

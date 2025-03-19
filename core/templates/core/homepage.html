@@ -6,7 +6,8 @@
 <title>Home | Leroy Buliro</title>
 <meta name="description" content="Logs by Leroy Buliro">
 <meta name="keyword" content="Tech, Kenya, Nairobi, booze, travel, nightlife, food, lifestyle, culture">
-<link rel="stylesheet" href="{% static 'core/styles/homepage.css' %}">
+{#<link rel="stylesheet" href="{% static 'core/styles/homepage.css' %}">#}
+<link rel="preload" as="style" href="{% static 'core/styles/homepage.css' %}" fetchpriority="high" onload="this.rel='stylesheet'">
 {% endblock head %}
 
 {% block navmenu %}
@@ -24,61 +25,32 @@
                     <div class="title">LOGS</div>
                     <a class="sidelink" href="{% url 'core:blog' %}" >
                         <span>View all</span>
-                        <div class="arrow"></div>
+                        <svg class="arrow-svg" viewBox="0 0 30 20">
+                            <line class="arrow-line" x1="0" y1="10" x2="30" y2="10" stroke-width="2" />
+                            <line class="arrow-arm" x1="20" y1="1" x2="30" y2="10" stroke-width="2" />
+                            <line class="arrow-arm" x1="20" y1="19" x2="30" y2="10" stroke-width="2" />
+                        </svg>
                     </a>
                 </div>
                 <div class="title-divider"></div>
-                {% if featured %}
-                <section class="featured">
-                    <a class="featuredsec" href="{% url 'core:article' pk=featured.id slug=featured.slug %}">                    
-                        <div class="image">
-                            {% if featured.featureimageURI %}
-                            <img class="blogimage" src="{{ featured.featureimageURI }}" alt="{{ featured.title }}">
-                            {% else %}
-                            <img class="blogimage" src="{{ featured.featureimage.url }}" alt="{{ featured.title }}">
-                            {% endif %}
-                        </div>
-                        <div class="featuredmeta">
-                            <div class="meta">
-                                <div>
-                                    <span class="category">{{ featured.category }}</span>
-                                </div>
-                                <h1>{{ featured.title }}</h1>
-                                {% if featured.extract %}
-                                <p class="extract">{{ featured.extract  }}</p>
-                                {% else %}
-                                <p class="extract">{{ featured.content | safe | truncatewords:24 }}</p>
-                                {% endif %}
-                                <p class="extra">By <strong>{{ featured.writer }}</strong> | {{ featured.publishdate }}</p>
-                            </div>
-                        </div>
-                    </a>
-                </section>
-                {% endif %}
         
                 {% if articles %}
                 <div class="posts">
                     {% for article in articles %}
-                    <article>
-                        <a class="articlediv" href="{% url 'core:article' pk=article.id slug=article.slug %}">                    
-                            <div class="image">
+                        <a class="article" href="{% url 'core:article' pk=article.id slug=article.slug %}">                    
+                            <div class="img-box">
                                 {% if article.featureimageURI %}
                                     <img class="blogimage" src="{{ article.featureimageURI }}" alt="{{ article.title }}">
                                 {% else %}
                                     <img class="blogimage" src="{{ article.featureimage.url }}" alt="{{ article.title }}">
                                 {% endif %}
                             </div>
-                            <div>
-                                <h2>{{ article.title }}</h2>
-                                <br>
-                                {% if article.extract %}
-                                <span class="extract">{{ article.extract }}</span>
-                                {% else %}
-                                <span class="extract">{{ article.content | safe | truncatewords:20 }}</span>
-                                {% endif %}
+                            <div class="txt-box">
+                                <p class="article-category">{{ article.category }}<br></p>
+                                <h2 class="article-title">{{ article.title }}</h2>
+                                <p class="article-extract"><br>{{ article.extract }}</p>
                             </div>
                         </a>
-                    </article>
                     {% endfor %}
                 </div>
                 {% endif %}
@@ -86,7 +58,7 @@
         
             <div id="podcast" class="pod_section">
                 <section>
-                    <div class="pod_header">PODCAST</div>
+                    <div class="pod_header"><div class="title">PODCAST</div></div>
                     <p class="pod_about">A seasonal, meandering conversation with guests where they tell their stories, converse on topics close to their heart and, yeah, just have a nice chat</p>
                     <div class="pod_urls">
                         <a href="https://podcasts.apple.com/us/podcast/kubonga-show/id1470474649" target="_blank">
