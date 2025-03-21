@@ -441,6 +441,12 @@ p {
    #Music Screen
    ========================================================================== */
 
+#music a {
+    text-decoration: underline;
+    color: var(--primary-color-green);
+    font-family: Raleway;
+}
+
 .music_img-container {
     width: 100%;
 }
