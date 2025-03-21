@@ -305,12 +305,12 @@ a:hover {
     font-family: CrimsonPro;
     font-size: var(--font-size-xl);
     text-decoration: none;
-    align-items: first baseline;
 }
 
 .footnotes_s {
     display: flex;
     gap: 17px;
+    align-items: baseline;
 }
 
 .footnotes_s > a, a:hover {
