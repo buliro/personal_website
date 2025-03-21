@@ -2,15 +2,15 @@
 ----------------------------------
 
         Name: blog.css
-        Version: 3
+        Version: 4
 
 ----------------------------------
 
         Table of Contents
         
         #Reset
-        #Search Screen
-        #Articles Screen
+        # Search section
+        # Articles section
 
 /* ==========================================================================
    #Typography
@@ -21,7 +21,7 @@
 }
 
 /* ==========================================================================
-   #Search Screen
+   # Search section
    ========================================================================== */
 
 .search {
@@ -95,7 +95,7 @@
 }
 
 /* ==========================================================================
-   #Articles Screen
+   # Articles section
    ========================================================================== */
 
 .blogpage {
@@ -109,20 +109,18 @@
 
 #articles {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
     display: -ms-grid;
-    -ms-grid-columns: 1fr 1fr 1fr 1fr;
     display: -webkit-grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    -ms-grid-columns: 1fr 1fr 1fr 1fr;
     -webkit-grid-template-columns: 1fr 1fr 1fr 1fr;
-    grid-gap: 22px;
+    grid-gap: 80px 60px;
 }
 @media (max-width: 767px) {
     #articles {
         grid-template-columns: 1fr;
         -ms-grid-columns: 1fr;
         -webkit-grid-template-columns: 1fr;
-        gap: 22px;
-        margin: 0 4px;
     }
 }
 
@@ -146,56 +144,39 @@
     }
 }
 
-.articlediv:hover {
-    color: #FFFFFF;
-    text-decoration: none;
-}
-
-.articlediv:hover h2 {
+.articlediv:hover .article-title {
     text-decoration: underline;
 }
 
-.articlediv .image {
-    object-fit: fill;
-    object-position: center;
-    aspect-ratio: 1 / 1;
+.img-box {
     overflow: hidden;
+    aspect-ratio: 1 / 1;
     -webkit-aspect-ratio: 1 / 1;
     -moz-aspect-ratio: 1 / 1;
     -ms-aspect-ratio: 1 / 1;
     -o-aspect-ratio: 1 / 1;
 }
 
-.articlediv .blogimage {
+.article-img,
+.img-box > svg {
     height: 100%;
-    transform: scale(1);
-    transition: 700ms ease-in-out;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
-.articlediv:hover .blogimage {
-    transform: scale(1.2);
-}
-
-article h2 {
-    color: #FFFFFF;
-    font-family: CrimsonPro;
-    text-align: left;
-}
-
-article .extract {
+.pubDate {
     font-family: Raleway;
-    font-size: 14px;
-    line-height: 1.2rem;
-    color: #EDEDED;
-    text-decoration: none;
-    text-align: left;
-}
-
-article .pubDate {
-    font-family: Raleway;
-    font-size: 12px;
+    font-size: var(--font-size-sm);
     color: #647175;
     text-decoration: none;
+    text-align: left;
+}
+
+.article-title {
+    font-size: var(--font-size-base);
+    color: #FFFFFF;
+    font-family: Raleway;
     text-align: left;
 }
 

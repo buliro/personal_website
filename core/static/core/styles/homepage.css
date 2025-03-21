@@ -64,6 +64,7 @@ p {
     width: 100%;
     justify-content: space-between;
     margin-right: 8px;
+    align-items: last baseline;
 }
 
 .sidelink {
@@ -84,8 +85,8 @@ p {
 }
 
 .arrow-svg {
-    width: 30px;
-    height: 20px;
+    width: 14px;
+    height: 14px;
     fill: none;
     stroke: var(--primary-color-green);
     stroke-linecap: round;
@@ -202,7 +203,17 @@ p {
     }
 }
 
-.article-category,
+.article-category {
+    text-transform: uppercase;
+    color: #767676;
+    font-size: var(--font-size-sm);
+}
+@media (max-width: 767px) {
+    .article-category {
+        font-size: var(--font-size-xs);
+    }
+}
+
 .article-extract {
     display: none;
 }
@@ -337,6 +348,11 @@ p {
     background-color: var(--color-black);
     padding: 20px;
 }
+@media (max-width: 767px) {
+    .pod_header {
+        top: 10%;
+    }
+}
 
 .pod_about {
     position: absolute;
@@ -348,11 +364,23 @@ p {
     color: #ffffff;
     text-align: right;
     font-weight: 700;
-    font-size: 20px;
+    font-size: var(--font-size-base);
     line-height: 1.7rem;
     word-wrap: break-word;
     overflow-wrap: break-word;
     text-shadow: 2px 2px 2px #000000;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .pod_about {
+        width: 420px;
+    }
+}
+@media (max-width: 767px) {
+    .pod_about {
+        width: 220px;
+        line-height: 1.2rem;
+        top: 38%;
+    }
 }
 
 .pod_urls {
@@ -361,6 +389,22 @@ p {
     top: 50%;
     right: 0;
     margin-right: 10px;
+}
+@media (max-width: 767px) {
+    .pod_urls {
+        top: 60%;
+    }
+}
+
+.pod_urls img {
+    height: auto;
+    width: 180px;
+}
+@media (max-width: 767px) {
+    .pod_urls img {
+        width: 160px;
+        height: auto;
+    }
 }
 
 .pod_section .credit {
@@ -385,38 +429,6 @@ p {
     font-size: 14px;
     color: #FFFFFF;
     padding: 4px 8px;
-}
-
-/** For tablet devices **/
-
-@media (min-width: 768px) and (max-width: 1023px) {
-    .pod_about {
-        width: 420px;
-    }
-}
-
-/** For mobile devices **/
-
-@media (max-width: 767px) {
-    .pod_header {
-        top: 10%;
-    }
-
-    .pod_about {
-        width: 220px;
-        font-size: 14px;
-        line-height: 1.2rem;
-        top: 38%;
-    }
-
-    .pod_urls {
-        top: 60%;
-    }
-
-    .pod_urls img {
-        width: 120px;
-        height: auto;
-    }
 }
 
 /* ==========================================================================

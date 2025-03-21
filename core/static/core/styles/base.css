@@ -288,7 +288,6 @@ a:hover {
 .footnotes_l {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
 }
 
 .footnotes_l > ul{
@@ -306,18 +305,11 @@ a:hover {
     font-family: CrimsonPro;
     font-size: var(--font-size-xl);
     text-decoration: none;
+    align-items: first baseline;
 }
 
 .footnotes_s {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    display: -ms-flexbox;
-    -ms-flex-align: center;
-    -ms-flex-pack: center;
-    display: -webkit-flex;
-    -webkit-align-items: center;
-    -webkit-justify-content: center;
     gap: 17px;
 }
 

@@ -39,23 +39,21 @@
                 {% for article in articles %}
                 <article>
                     <a class="articlediv" href="{% url 'core:article' pk=article.id slug=article.slug %}">                    
-                        <div class="image">
+                        <div class="img-box">
                             {% if article.featureimageURI %}
-                                <img class="blogimage" src="{{ article.featureimageURI }}" alt="{{ article.title }}">
+                                <img class="article-img" src="{{ article.featureimageURI }}" alt="{{ article.title }}">
+                            {% elif article.featureimage %}
+                                <img class="article-img" src="{{ article.featureimage.url }}" alt="{{ article.title }}">
                             {% else %}
-                                <img class="blogimage" src="{{ article.featureimage.url }}" alt="{{ article.title }}">
+                                <svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#ccc"/>
+                                    <text x="50%" y="50%" font-size="14" text-anchor="middle" fill="#555">Image Not Found</text>
+                                </svg>                             
                             {% endif %}
                         </div>
                         <div>
                             <div class="pubDate">{{ article.publishdate }}</div>
-                            <h3>{{ article.title }}</h3>
-                            <br>
-                            <!-- {% if article.extract %}
-                                <div class="extract">{{ article.extract }}</div>
-                            {% else %}
-                                <div class="extract">{{ article.content | safe | truncatewords:20 }}</div>
-                            {% endif %}
-                            <br> -->
+                            <h3 class="article-title">{{ article.title }}</h3>
                         </div>
                     </a>
                 </article>
