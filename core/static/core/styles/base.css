@@ -288,6 +288,7 @@ a:hover {
 .footnotes_l {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
 }
 
 .footnotes_l > ul{
@@ -310,7 +311,6 @@ a:hover {
 .footnotes_s {
     display: flex;
     gap: 17px;
-    align-items: baseline;
 }
 
 .footnotes_s > a, a:hover {
