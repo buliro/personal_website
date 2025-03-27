@@ -166,7 +166,7 @@
 }
 
 .pubDate {
-    font-family: Raleway;
+    font-family: Saira;
     font-size: var(--font-size-sm);
     color: #647175;
     text-decoration: none;
@@ -176,7 +176,7 @@
 .article-title {
     font-size: var(--font-size-base);
     color: #FFFFFF;
-    font-family: Raleway;
+    font-family: Saira;
     text-align: left;
 }
 

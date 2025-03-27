@@ -54,14 +54,14 @@
 }
 .heading {
     color: #000;
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size:48px;
     font-weight: bold;
     text-align: center;
     line-height: 1rem;
 }
 .category {
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size: 1em;
     color: #000;
     background-color: transparent;
@@ -76,7 +76,7 @@
     margin: 1em 0em;
 }
 .pubDate {
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size: 0.8em;
     color: #000;
 }
@@ -124,31 +124,26 @@
     margin: 0 20%;
 }
 .content > p {
-    font-family: Raleway;
     font-size: 1em;
     line-height: 2em;
     margin-bottom: 2em;
 }
 .content > h1, h2, h3, h4, h5, h6 {
-    font-family: Raleway;
     line-height: 2em;
 }
 .content > a {
     color: #76cbff;
-    font-family: Raleway;
     font-size: 1em;
     line-height: 2em;
     text-decoration: none;
 }
 .content > ul, ol {
-    font-family: Raleway;    
     font-size: 1em;
     line-height: 1.4em;
     margin-bottom: 2em;
     padding-left: 4%;
 }
 .content p:first-child::first-letter {
-    font-family: Raleway;
     padding: 0.1em .2em;
     font-size: 7em;
     float: left;
@@ -160,12 +155,10 @@
     gap: 1rem;
 }
 .tags > span {
-    font-family: Raleway;
     font-size: var(--font-size-base);
     color: var(--color-white);
 }
 .tag {
-    font-family: Raleway;
     font-size: var(--font-size-base);
     background-color: var(--primary-color-blue);
     padding: 2px 12px;
@@ -197,20 +190,20 @@
     grid-gap: 2em;
 }
 .aboutsec .header {
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size: 2rem;
     line-height: 3rem;
     color: #92a1a6;
     text-decoration: underline;
 }
 .aboutsec p {
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size: 1rem;
     line-height: 1.2rem;
     color: #92a1a6;
 }
 .aboutsec button {
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size: 0.9rem;
     font-weight: bold;
     color: #92a1a6;
@@ -222,7 +215,7 @@
     cursor: pointer;
 }
 .aboutsec .responses {
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size: 1rem;
     line-height: 1.2rem;
     color: #92a1a6;
@@ -236,7 +229,7 @@
     padding: 0px 30% 7rem 30%;
 }
 .commentsec p {
-    font-family: CrimsonPro;
+    font-family: Raleway;
     font-size: 14px;
     color: #FFFFFF;
 }
@@ -255,7 +248,7 @@ textarea {
     width: 100%;
     padding: 4px;
     font-size: 14px;
-    font-family: CrimsonPro;
+    font-family: Raleway;
 }
 .closereply {
     border: none;
@@ -264,7 +257,7 @@ textarea {
     color: #ffffff;
     font-size: medium;
     font-weight: 400;
-    font-family: CrimsonPro;
+    font-family: Raleway;
     cursor: pointer;
     margin-right: 10px;
     padding: 4px 7px;
@@ -285,7 +278,7 @@ textarea {
     -webkit-justify-content: center;
 }
 .replywarning p {
-    font: CrimsonPro 14px bold;
+    font: Raleway 14px bold;
     padding: 7px 2px;
     color: #f25c05;
 }
