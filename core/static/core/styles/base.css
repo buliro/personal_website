@@ -19,35 +19,7 @@
 /* ==========================================================================
    #Typography
    ========================================================================== */
-:root {
-    --max-content-width: 1440px;
-
-    /* COLORS */
-    --primary-color-blue: #168dd9;
-    --primary-color-green: #7dba5c;
-    --primary-color-barely-black: #171a23;
-    --color-barely-white: #ededed;
-    --color-white: #ffffff;
-    --color-black: #000;
-
-    
-    /* FONT */
-    --font-size-xs: 0.75rem;
-    --font-size-sm: 0.875rem;
-    --font-size-base: 1rem;
-    --font-size-md: 1.125rem;
-    --font-size-lg: 2.25rem;
-    --font-size-xl: 3.5rem;
-    --font-size-2xl: 4rem;
-
-    --gradient-divider: linear-gradient(90deg, var(--primary-color-green) 50%, var(--primary-color-blue) 80%);
-    
-    /* BUTTONS */
-    --primary-button-color: #168dd9;
-    --button-bg-color: linear-gradient(135deg, var(--primary-color-blue) 70%, var(--primary-color-green) 100%);
-}
-
-@font-face {
+   @font-face {
     font-family: CrimsonPro;
     src: url('/static/core/fonts/CrimsonPro-VariableFont.ttf') format('truetype');
     font-weight: 400;
@@ -65,6 +37,39 @@
     src: url('/static/core/fonts/Saira-VariableFont.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
+}
+
+:root {
+    --max-content-width: 1440px;
+
+    /* COLORS */
+    --primary-color-blue: #168dd9;
+    --primary-color-green: #7dba5c;
+    --primary-color-barely-black: #171a23;
+    --color-barely-white: #ededed;
+    --color-white: #ffffff;
+    --color-black: #000;
+
+    
+    /* FONT */
+    --primary-font-family: CrimsonPro;
+    --secondary-font-family: Saira;
+    --tertiary-font-family: Raleway;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.125rem;
+    --font-size-lg: 2.25rem;
+    --font-size-xl: 3.5rem;
+    --font-size-2xl: 4rem;
+
+    /* BUTTONS */
+    --primary-button-color: #168dd9;
+    --button-bg-color: linear-gradient(135deg, var(--primary-color-blue) 70%, var(--primary-color-green) 100%);
+    
+    /* GRADIENTS */
+    --gradient-divider: linear-gradient(90deg, var(--primary-color-green) 50%, var(--primary-color-blue) 80%);
 }
 
 * {
@@ -168,10 +173,6 @@ a:hover {
     .footnotes-wrapper {
         padding: 0 15px;
     }
-}
-
-.inpage-top-divider {
-    border-top: 1px #d6d6d669 solid;
 }
 
 /* ==========================================================================

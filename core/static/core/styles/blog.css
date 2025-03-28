@@ -83,7 +83,7 @@
     background-color: #FFFFFF;
     border-radius: 0;
     border: none;
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 14px;
     color: #647175;
     padding: 2px 10px;
@@ -193,7 +193,7 @@
 }
 
 .loadnext {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     border: 1px #016170 solid;
     background-color: #000;
     color: #fff;

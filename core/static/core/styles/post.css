@@ -54,21 +54,21 @@
 }
 .heading {
     color: #000;
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size:48px;
     font-weight: bold;
     text-align: center;
     line-height: 1rem;
 }
 .category {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 1em;
     color: #000;
     background-color: transparent;
     text-transform: uppercase;
 }
 .title {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 2em;
     font-weight: bolder;
     color: #000;
@@ -76,7 +76,7 @@
     margin: 1em 0em;
 }
 .pubDate {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 0.8em;
     color: #000;
 }
@@ -85,7 +85,7 @@
     justify-items: flex-end;
     text-align: right;
     color: #000;
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 0.8em;
     line-height: 2em;
 }
@@ -190,20 +190,20 @@
     grid-gap: 2em;
 }
 .aboutsec .header {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 2rem;
     line-height: 3rem;
     color: #92a1a6;
     text-decoration: underline;
 }
 .aboutsec p {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 1rem;
     line-height: 1.2rem;
     color: #92a1a6;
 }
 .aboutsec button {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 0.9rem;
     font-weight: bold;
     color: #92a1a6;
@@ -215,7 +215,7 @@
     cursor: pointer;
 }
 .aboutsec .responses {
-    font-family: Raleway;
+    font-family: CrimsonPro;
     font-size: 1rem;
     line-height: 1.2rem;
     color: #92a1a6;
@@ -257,7 +257,7 @@ textarea {
     color: #ffffff;
     font-size: medium;
     font-weight: 400;
-    font-family: Raleway;
+    font-family: CrimsonPro;
     cursor: pointer;
     margin-right: 10px;
     padding: 4px 7px;
@@ -278,7 +278,7 @@ textarea {
     -webkit-justify-content: center;
 }
 .replywarning p {
-    font: Raleway 14px bold;
+    font: CrimsonPro 14px bold;
     padding: 7px 2px;
     color: #f25c05;
 }
