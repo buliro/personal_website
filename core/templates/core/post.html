@@ -267,7 +267,7 @@
         <form method="POST" action="." class="modal-container">{% csrf_token %}
             <div class="modal-section">
                 <div>
-                    {{ form }}
+                    <!-- {{ form }} -->
                     <textarea name="content" rows="4" type="text" minlength="1" maxlength="420" placeholder="This conversation is moderated."></textarea>
                     {{ form.content }}
                     <p style="color: #929292; font-size: small; padding-top: 1px;">1/420 maximum characters.</p>

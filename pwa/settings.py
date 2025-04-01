@@ -7,7 +7,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # BASE_DIR = "leroybuliro.com"
 SECRET_KEY = os.getenv('PRIVATE-KEY')
 
-if os.getenv('environment') == "development":
+if os.getenv('ENVIRONMENT') == "development":
     from pwa.settings_dev import *
 else:
     from pwa.settings_prod import *
@@ -24,7 +24,8 @@ INSTALLED_APPS = [
     # 'store',
     
     # Addons
-    'ckeditor', 
+    'ckeditor',
+    # 'django_ckeditor_5',
 ]
 
 MIDDLEWARE = [

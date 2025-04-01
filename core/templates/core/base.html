@@ -144,17 +144,17 @@
             <div id="id01" class="modal">
                 <div class="modal-content" style="max-width:600px"> 
                     <div style="padding: 0.01em;">
-                        <p style="text-align: left; color: #000; font-size: x-large; font-weight: bold;">What's on your mind?</p>
+                        <p class="title-modal">What's on your mind?</p>
                         <span onclick="document.getElementById('id01').style.display='none'" class="modal-close-btn" title="Close">&times;</span>
                     </div>
                     <form class="modal-container" method="POST" action="">{% csrf_token %}
                         <div class="modal-section">
                             <div>
                                 <textarea rows="4" type="text" placeholder="We appreciate hearing your thoughts. It helps us make things better." name="content" required></textarea>
-                                <p style="color: #929292; font-size: small;">0/500 maximum characters.</p>
+                                <p class="textarea-helper-text">0/500 maximum characters.</p>
                             </div>
                             <div>
-                                <p><b>How would you rate your experience with the website?</b></p>
+                                <p class="title-rating"><b>How would you rate your experience with the website?</b></p>
                                 <div class="rating">
                                     <span><input type="radio" name="ratings" id="str5" value="5" required><label for="str5">&star;</label></span>
                                     <span><input type="radio" name="ratings" id="str4" value="4" required><label for="str4">&star;</label></span>
@@ -167,7 +167,7 @@
                                     <span>Wonderful</span>
                                 </div>
                             </div>
-                            <p>To protect your privacy, don't include your contact info.</p>
+                            <p class="disclaimer-modal">To protect your privacy, don't include your contact info.</p>
                             <div style="display: flex; justify-content: right; padding-top: 12px;">
                                 <button class="modal-btn-alt" type="submit" name="submitfeedback">Send feedback</button>
                                 <button class="modal-btn" onclick="document.getElementById('id01').style.display='none'" type="button">Cancel</button>
@@ -204,18 +204,21 @@
                 </div>
                 <div class="footer-padding  footer-divider">
                     <div class="footnotes-wrapper">
-                        <p class="footnotes_d-title">Disclaimers</p>
+                        <p class="footnotes_d-title">Copyright Notice and Disclaimer</p>
                         <br>
-                        <p class="footnotes_d-content">Statements on my—websites, social media profiles, presentations, recordings, software, and all other forms of publication 
-                            and media—reflect my personal opinions and do not represent the views and/or policies of my employer(s), past or present, 
-                            or any other organization with which I may be affiliated.{# See my <a style="text-decoration: line-through;" href="#"> legal page </a>to learn about all disclaimers that apply to this site.#}<br/>
+                        <p class="footnotes_d-content">All copyrighted materials on this site—including but not limited to images, text, designs, layouts, and trademarks—may not be reproduced, modified, or redistributed without prior written permission.</p>
+                        <br>
+                        <p class="footnotes_d-content">While we strive to ensure all information on this site is accurate and current, we make no warranties regarding the accuracy, reliability, usefulness, timeliness, or completeness of any content. We accept no responsibility for information errors, third-party data manipulation, download issues, or any resulting damages.
+                            <br>We do not guarantee uninterrupted service or freedom from computer viruses or other harmful elements on this site or its servers. We shall not be liable for any damages arising from your use of this site. Additionally, we are not responsible for the content of external websites linked from this site. By accessing any linked site, you agree to abide by their respective terms of use.
                         </p>
+                        <br>
+                        <p class="footnotes_d-content">Personal Statement: All statements on my websites, social media profiles, presentations, recordings, software, and other publications or media reflect my personal opinions only and do not represent the views or policies of my current or former employers or any other organization with which I may be affiliated.<br/></p>
                     </div>
                 </div>
                 <div class="footer-padding footer-divider">
                     <div class="footnotes-container footnotes-wrapper">
                         <a class="footnotes_f" onclick="document.getElementById('id01').style.display='block'">send feedback</a>
-                        <p class="footnotes_r">© 2017 - {{current_year}} Leroy Buliro</span>
+                        <p class="footnotes_r">Copyright &COPY; {{current_year}} Leroy Buliro. All rights reserved.</p>
                     </div>
                 </div>
             </div>

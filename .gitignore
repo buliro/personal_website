@@ -2,7 +2,7 @@
 .vscode
 media_cdn/
 static_cdn/
-static/
+/static/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
