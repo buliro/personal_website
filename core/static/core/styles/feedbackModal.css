@@ -16,9 +16,9 @@
     margin:auto;
     background-color:#ffffff;
     position:relative;
-    padding:14px;
+    padding: 32px;
     outline:0;
-    border-radius: 8px;
+    border-radius: 12px 0 12px 0;
     width:600px;
     box-shadow:0 4px 10px 0 rgba(0,0,0,0.2),0 4px 20px 0 rgba(0,0,0,0.19);
     animation:animatezoom 0.6s;
@@ -54,6 +54,13 @@
     color:#fff!important;
     background-color:#f44336!important;
 }
+.title-modal {
+    text-align: left;
+    color: var(--color-black);
+    font-family: var(--primary-font-family);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
 .modal-container {
     padding: 24px 0 2px 0;
 }
@@ -75,21 +82,30 @@
 .modal-section textarea {
     width: 100%;
     padding: 4px;
-    font-family: CrimsonPro;
+    font-family: var(--tertiary-font-family);
 }
-.modal-section p {
-    font-size: 14px;
-    text-decoration: none;
+
+.textarea-helper-text {
+    font-family: var(--primary-font-family);
+    color: var(--color-barely-gray);
+    font-size: var(--font-size-sm);
 }
+
+.title-rating {
+    font-family: var(--primary-font-family);
+    font-size: var(--font-size-md);
+    color: var(--color-black);
+}
+
 .modal-btn {
     padding: 7px 17px;
     border: 1px #000000 solid;
     border-radius: 4px;
     background-color: #FFFFFF;
     color: #000000;
-    font-size: medium;
+    font-size: var(--font-size-md);
     font-weight: 400;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     cursor: pointer;
 }
 .modal-btn-alt {
@@ -98,9 +114,9 @@
     border-radius: 4px;
     background-color: #000000;
     color: #ffffff;
-    font-size: medium;
+    font-size: var(--font-size-md);
     font-weight: 400;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     cursor: pointer;
     margin-right: 10px;
 }
@@ -172,7 +188,13 @@
     -ms-flex-direction: row;
 }
 .ratingdim span {
-    font-family: Raleway;
-    font-size: 14px;
+    font-family: var(--primary-font-family);
+    font-size: var(--font-size-md);
     color: #000000;
+}
+
+.disclaimer-modal {
+    font-family: var(--primary-font-family);
+    font-size: var(--font-size-md);
+    color: var(--color-black);
 }

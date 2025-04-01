@@ -54,21 +54,21 @@
 }
 .heading {
     color: #000;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size:48px;
     font-weight: bold;
     text-align: center;
     line-height: 1rem;
 }
 .category {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 1em;
     color: #000;
     background-color: transparent;
     text-transform: uppercase;
 }
 .title {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 2em;
     font-weight: bolder;
     color: #000;
@@ -76,7 +76,7 @@
     margin: 1em 0em;
 }
 .pubDate {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 0.8em;
     color: #000;
 }
@@ -85,7 +85,7 @@
     justify-items: flex-end;
     text-align: right;
     color: #000;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 0.8em;
     line-height: 2em;
 }
@@ -190,23 +190,23 @@
     grid-gap: 2em;
 }
 .aboutsec .header {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 2rem;
     line-height: 3rem;
-    color: #92a1a6;
+    color: var(--color-barely-gray-light);
     text-decoration: underline;
 }
 .aboutsec p {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 1rem;
     line-height: 1.2rem;
-    color: #92a1a6;
+    color: var(--color-barely-gray-light);
 }
 .aboutsec button {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 0.9rem;
     font-weight: bold;
-    color: #92a1a6;
+    color: var(--color-barely-gray-light);
     /* color: #009393; */
     background: none;
     border: #168dd9 1px solid;
@@ -215,10 +215,10 @@
     cursor: pointer;
 }
 .aboutsec .responses {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 1rem;
     line-height: 1.2rem;
-    color: #92a1a6;
+    color: var(--color-barely-gray-light);
 }
 
 /* ==========================================================================
@@ -229,7 +229,7 @@
     padding: 0px 30% 7rem 30%;
 }
 .commentsec p {
-    font-family: Raleway;
+    font-family: var(--tertiary-font-family);
     font-size: 14px;
     color: #FFFFFF;
 }
@@ -248,7 +248,7 @@ textarea {
     width: 100%;
     padding: 4px;
     font-size: 14px;
-    font-family: Raleway;
+    font-family: var(--tertiary-font-family);
 }
 .closereply {
     border: none;
@@ -257,7 +257,7 @@ textarea {
     color: #ffffff;
     font-size: medium;
     font-weight: 400;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     cursor: pointer;
     margin-right: 10px;
     padding: 4px 7px;
@@ -278,7 +278,7 @@ textarea {
     -webkit-justify-content: center;
 }
 .replywarning p {
-    font: CrimsonPro 14px bold;
+    font: var(--primary-font-family) 14px bold;
     padding: 7px 2px;
     color: #f25c05;
 }

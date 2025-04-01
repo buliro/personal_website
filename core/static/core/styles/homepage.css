@@ -23,11 +23,11 @@
     margin: 0;
     line-height: 45px;
     font-weight: 400;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: var(--font-size-xl);
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #818181;
+    color: var(--color-almost-gray-light);
 }
 @media (max-width: 767px) {
     .title {
@@ -205,7 +205,7 @@ p {
 
 .article-category {
     text-transform: uppercase;
-    color: #767676;
+    color: var(--color-barely-gray-dark);
     font-size: var(--font-size-sm);
 }
 @media (max-width: 767px) {
@@ -277,7 +277,7 @@ p {
     display: block;
     color: var(--primary-color-barely-black);
     text-align: left;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: var(--font-size-base);
     font-weight: 700;
     text-transform: uppercase;
@@ -308,7 +308,7 @@ p {
     display: block;
     font-size: var(--font-size-md);
     text-decoration: none;
-    color: #767676;
+    color: var(--color-barely-gray-dark);
 }
 @media (max-width: 767px) {
     .posts .article:nth-child(1) .article-extract {
@@ -417,7 +417,7 @@ p {
 
 .pod_section .credit a {
     text-decoration: none;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 14px;
     color: #FFFFFF;
     padding: 4px 8px;
@@ -425,7 +425,7 @@ p {
 
 .pod_section .credit a:hover {
     text-decoration: none;
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     font-size: 14px;
     color: #FFFFFF;
     padding: 4px 8px;
@@ -444,7 +444,7 @@ p {
 #music a {
     text-decoration: underline;
     color: var(--primary-color-green);
-    font-family: Saira;
+    font-family: var(--secondary-font-family);
 }
 
 .music_img-container {

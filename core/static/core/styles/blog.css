@@ -55,7 +55,8 @@
 }
 
 .search-input input {
-    font-family: Raleway;
+    font-family: var(--tertiary-font-family);
+    font-size: var(--font-size-md);
     color: #000000;
     padding: 4px 6px;
 }
@@ -83,8 +84,8 @@
     background-color: #FFFFFF;
     border-radius: 0;
     border: none;
-    font-family: CrimsonPro;
-    font-size: 14px;
+    font-family: var(--primary-font-family);
+    font-size: var(--font-size-md);
     color: #647175;
     padding: 2px 10px;
     cursor: not-allowed;
@@ -166,17 +167,17 @@
 }
 
 .pubDate {
-    font-family: Saira;
+    font-family: var(--secondary-font-family);
     font-size: var(--font-size-sm);
-    color: #647175;
+    color: var(--color-barely-gray-dark);
     text-decoration: none;
     text-align: left;
 }
 
 .article-title {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-md);
     color: #FFFFFF;
-    font-family: Saira;
+    font-family: var(--secondary-font-family);
     text-align: left;
 }
 
@@ -193,7 +194,7 @@
 }
 
 .loadnext {
-    font-family: CrimsonPro;
+    font-family: var(--primary-font-family);
     border: 1px #016170 solid;
     background-color: #000;
     color: #fff;
