@@ -24,7 +24,7 @@
    # Search section
    ========================================================================== */
 
-.search {
+search {
     position: sticky;
     z-index: 2;
     background-color: #171a23ac;
@@ -32,14 +32,14 @@
     -webkit-backdrop-filter: blur(8px);
 }
 
-.search-content {
+.search-form {
     display: flex;
     flex-direction: row;
     gap: 20px;
     width: 100%;
 }
 @media (max-width: 767px) {
-    .search-content {
+    .search-form {
         flex-direction: column;
         gap: 14px;
     }
