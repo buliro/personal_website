@@ -79,7 +79,7 @@
                         <p class="heading">LOGS</p>
                     </a>
                     <div class="category">{{ article.category }}</div>
-                    <div class="title">{{ article.title }}</div>
+                    <h1 class="title">{{ article.title }}</h1>
                     <div class="pubDate">By <strong>{{ article.writer }}</strong> | 
                         {% if article.updated_at %}
                         Updated {{ article.updated_at | date:'F j, Y' }}
