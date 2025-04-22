@@ -454,29 +454,3 @@ p {
 /* ==========================================================================
    #Music Screen
    ========================================================================== */
-
-#music a {
-    text-decoration: underline;
-    color: var(--primary-color-green);
-    font-family: var(--secondary-font-family);
-}
-
-.music_img-container {
-    width: 100%;
-}
-
-.img-container {
-    display: grid;
-    grid-template-columns: auto auto;
-    grid-gap: 10px;
-    width: 100%;
-}
-
-.img-container img {
-    width: 100%;
-    height: auto;
-}
-
-.img-container img:nth-child(5) {
-    grid-column: 1 / span 2;
-}
