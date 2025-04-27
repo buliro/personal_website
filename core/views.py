@@ -6,8 +6,6 @@ from core.utils import get_client_ip
 from django.contrib import messages
 from django.urls import reverse
 from datetime import datetime
-# from django.contrib.auth.decorators import login_required
-# from django.conf import settings
 
 def LandpageView(request):
     context = {}
@@ -27,7 +25,6 @@ def LandpageView(request):
 def HomepageView(request):
     context = {}
     context['current_year'] = datetime.now().year
-    # context['featured'] = Article.objects.filter(status='P').order_by('-publishdate').first()
     context['articles'] = Article.objects.filter(status='P').order_by('-publishdate')[:5]
     request.session['next'] = '/home/'
 

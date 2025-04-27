@@ -13,7 +13,7 @@
         # Blog Section
         # Blog Section: Posts
         # Podcast Section
-        #Music Screen
+        # Music Screen
 
 /* ==========================================================================
    #Typography
@@ -183,6 +183,12 @@ p {
     transform: scale(1);
     transition: 700ms ease-in-out;
 }
+@media (max-width: 767px) {
+    .article .blogimage {
+        transform: none;
+        transition: none;
+    }
+}
 
 .article:hover .blogimage {
     transform: scale(1.1);
@@ -316,6 +322,11 @@ p {
 
 .article:first-child:hover .article-title {
     text-decoration: underline;
+}
+@media (max-width: 767px) {
+    .article:first-child:hover .article-title {
+        text-decoration: none;
+    }
 }
 
 .article:first-child .article-extract {

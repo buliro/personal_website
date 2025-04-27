@@ -1,3 +1,7 @@
 User-agent: *
 Disallow: /admin/
-Sitemap: https://www.leroybuliro.co/sitemap.xml
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://leroybuliro.pythonanywhere.com/sitemap.xml

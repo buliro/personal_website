@@ -205,6 +205,21 @@ a:hover {
 }
 
 /* ==========================================================================
+   # NO JAVASCRIPT
+   ========================================================================== */
+
+noscript {
+    display: flex;
+    place-content: center;
+    background-color: tomato;
+}
+
+noscript > p {
+    color: #fff;
+    padding: 7px 0;
+}
+
+/* ==========================================================================
    # HEADER
    ========================================================================== */
 
@@ -272,6 +287,7 @@ a:hover {
     color: #000;
 }
 
+/*=============== HEADER BUTTON ===============*/
 .btn-cta {
     background: var(--primary-color-blue);
     border-radius: 4px;
@@ -291,6 +307,13 @@ a:hover {
     font-family: var(--primary-font-family);
     color: var(--color-white);
     background-color: transparent;
+}
+
+@media (max-width: 767px) {
+    .btn-cta {
+        background: var(--button-bg-color);
+        border-radius: 24px;
+    }
 }
 
 /* ==========================================================================
