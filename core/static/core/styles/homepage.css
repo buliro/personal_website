@@ -695,6 +695,9 @@ figure:first-child .article-extract {
     .project-summary {
         padding: 15px 20px;
     }
+    .project-summary:hover {
+        background: var(--primary-color-barely-black);
+    }
     
     .project-content {
         padding: 0 20px 20px 20px;

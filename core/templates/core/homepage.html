@@ -105,7 +105,7 @@
                         {% for project in projects_data %}
                         <details class="project-item" {% if project.is_open %}open{% endif %}>
                             <summary class="project-summary">
-                                <h3 class="project-title">{{ project.title }}</h3>
+                                <h2 class="project-title">{{ project.title }}</h2>
                                 <span class="toggle-icon">{% if project.is_open %}−{% else %}+{% endif %}</span>
                             </summary>
                             <div class="project-content">
