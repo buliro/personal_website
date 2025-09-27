@@ -3,6 +3,7 @@ from core.forms import feedbackForm, commentForm, mailingForm
 from django.shortcuts import redirect, render, get_object_or_404
 from core.models import Stat
 from core.utils import get_client_ip
+from core.projects_data import PROJECTS_DATA
 from django.contrib import messages
 from django.urls import reverse
 from datetime import datetime
@@ -26,6 +27,7 @@ def HomepageView(request):
     context = {}
     context['current_year'] = datetime.now().year
     context['articles'] = Article.objects.filter(status='P').order_by('-publishdate')[:5]
+    context['projects_data'] = PROJECTS_DATA
     request.session['next'] = '/home/'
 
     ip = get_client_ip(request)

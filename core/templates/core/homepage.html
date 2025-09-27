@@ -21,8 +21,8 @@
     <div class="container">
         <div class="home">
             <div id="logs" class="inner">
-                <div class="container-title">
-                    <div class="title">LOGS</div>
+                <section class="container-title">
+                    <h1 class="title">LOGS</h1>
                     <a class="sidelink" href="{% url 'core:blog' %}" >
                         <span>View all</span>
                         <svg class="arrow-svg" viewBox="0 0 10 14">
@@ -31,39 +31,42 @@
                             <line class="arrow-arm" x1="5" y1="14" x2="10" y2="7" stroke-width="2" />
                         </svg>
                     </a>
-                </div>
+                </section>
                 <div class="title-divider"></div>
         
                 {% if articles %}
-                <div class="posts">
+                <section class="posts">
                     {% for article in articles %}
-                        <a class="article" href="{% url 'core:article' pk=article.id slug=article.slug %}">                    
-                            <div class="img-box">
-                                {% if article.featureimageURI %}
-                                    <img class="blogimage" src="{{ article.featureimageURI }}" alt="{{ article.title }}">
-                                {% elif article.featureimage %}
-                                    <img class="blogimage" src="{{ article.featureimage.url }}" alt="{{ article.title }}">
-                                {% else %}
-                                    <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
-                                        <rect width="100%" height="100%" fill="#ccc"/>
-                                        <text x="50%" y="50%" font-size="14" text-anchor="middle" fill="#555">Image Not Found</text>
-                                    </svg>                             
-                                {% endif %}
-                            </div>
-                            <div class="txt-box">
-                                <p class="article-category">{{ article.category }}<br></p>
-                                <h2 class="article-title">{{ article.title }}</h2>
-                                <p class="article-extract"><br>{{ article.extract }}</p>
-                            </div>
-                        </a>
+                    <figure>
+                        <div class="img-box">
+                            {% if article.featureimageURI %}
+                            <img class="blogimage" src="{{ article.featureimageURI }}" alt="{{ article.title }}">
+                            {% elif article.featureimage %}
+                            <img class="blogimage" src="{{ article.featureimage.url }}" alt="{{ article.title }}">
+                            {% else %}
+                            <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100%" height="100%" fill="#ccc"/>
+                                <text x="50%" y="50%" font-size="14" text-anchor="middle" fill="#555">Image Not Found</text>
+                            </svg>
+                            {% endif %}
+                        </div>
+                        <figcaption class="txt-box">
+                            <p class="article-category">{{ article.category }}<br></p>
+                            <h2 class="article-title">{{ article.title }}</h2>
+                            <p class="article-extract"><br>{{ article.extract }}<br></p>
+                            <a href="{% url 'core:article' pk=article.id slug=article.slug %}">Read more</a>
+                        </figcaption>
+                    </figure>
                     {% endfor %}
-                </div>
+                </section>
                 {% endif %}
             </div>
         
-            <div id="podcast" class="pod_section">
+            <div id="podcast">
                 <section>
-                    <div class="pod_header"><div class="title">PODCAST</div></div>
+                    <div class="pod_header">
+                        <h1 class="title">PODCAST</h1>
+                    </div>
                     <p class="pod_about">A seasonal, meandering conversation with guests where they tell their stories,
                         converse on topics close to their heart and, yeah, just have a nice chat</p>
                     <div class="pod_urls">
@@ -78,21 +81,112 @@
                     <div class="credit">
                         <a href="https://www.siambibrian.co/" target="_blank">Photo credits: Brian Siambi</a>
                     </div>
-                </section>        
+                </section>
             </div>
         
             <div id="projects" class="inner">
-                <div class="title">PROJECTS & DEMOS</div>
+                <section class="container-title">
+                    <h1 class="title">PROJECTS & DEMOS</h1>
+                </section>
                 <div class="title-divider"></div>
-                <p>
+                <p class="projects-intro">
                     This section showcases a collection of apps and systems that Leroy has dedicated his efforts to over the years.
                     By clicking on a specific entry, marked for your convenience, you can delve into comprehensive information about the respective project.
                     This includes detailed descriptions, related papers, video demonstrations, and additional resources, offering you a deeper understanding.
                 </p>
+
+                <div class="project-controls">
+                    <button class="control-btn" onclick="toggleAllProjects(true)">🔗 Open all</button>
+                    <button class="control-btn" onclick="toggleAllProjects(false)">🔒 Close all</button>
+                </div>
+
+                <section class="projects-container">
+                    <div class="projects-wrapper">
+                        {% for project in projects_data %}
+                        <details class="project-item" {% if project.is_open %}open{% endif %}>
+                            <summary class="project-summary">
+                                <h3 class="project-title">{{ project.title }}</h3>
+                                <span class="toggle-icon">{% if project.is_open %}−{% else %}+{% endif %}</span>
+                            </summary>
+                            <div class="project-content">
+                                {% if project.content.image %}
+                                <div class="project-images">
+                                    <img src="{{ project.content.image }}" alt="{{ project.title }} Preview" class="project-preview">
+                                </div>
+                                {% endif %}
+                                
+                                <div class="project-details">
+                                    {% for proj in project.content.projects %}
+                                    <h4>{{ proj.title }}</h4>
+                                    <p>{{ proj.description }}</p>
+                                    
+                                    {% if proj.download_links %}
+                                    <div class="download-buttons">
+                                        {% for link in proj.download_links %}
+                                        <a href="{{ link.url }}" class="download-btn {{ link.type }}">
+                                            <img src="{{ link.image }}" alt="{{ link.alt }}">
+                                        </a>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if proj.tech_stack %}
+                                    <div class="tech-stack">
+                                        {% for tech in proj.tech_stack %}
+                                        <span class="tech-tag">{{ tech }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if proj.links %}
+                                    <div class="contribution-links">
+                                        {% for link in proj.links %}
+                                        <a href="{{ link.url }}" class="contrib-link" {% if link.external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                                            {{ link.text }}
+                                        </a>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    {% if not forloop.last %}
+                                    <div class="project-separator"></div>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </details>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <script>
+                function toggleAllProjects(open) {
+                    const details = document.querySelectorAll('.project-item');
+                    details.forEach(detail => {
+                        detail.open = open;
+                        const icon = detail.querySelector('.toggle-icon');
+                        icon.textContent = open ? '−' : '+';
+                    });
+                }
+
+                // Add event listeners to update toggle icons
+                document.addEventListener('DOMContentLoaded', function() {
+                    const details = document.querySelectorAll('.project-item');
+                    details.forEach(detail => {
+                        detail.addEventListener('toggle', function() {
+                            const icon = this.querySelector('.toggle-icon');
+                            icon.textContent = this.open ? '−' : '+';
+                        });
+                        
+                        // Set initial icon state
+                        const icon = detail.querySelector('.toggle-icon');
+                        icon.textContent = detail.open ? '−' : '+';
+                    });
+                });
+                </script>
             </div>
         
             <div id="music" class="inner">
-                <div class="title">MUSIC</div>
+                <h1 class="title">MUSIC</h1>
                 <div class="title-divider"></div>
                 <p>
                     Apart from his technological pursuits, Leroy, who goes by his mononym LERB, is a renowned underground DJ.
@@ -106,3 +200,20 @@
 </main>
     
 {% endblock page %}
+
+{% block extra_js %}
+<script>
+// Load the homepage script after the DOM is fully loaded
+window.addEventListener('load', function() {
+    var script = document.createElement('script');
+    script.src = '{% static "core/scripts/homepage.js" %}';
+    script.onload = function() {
+        console.log('Homepage script loaded successfully');
+    };
+    script.onerror = function() {
+        console.error('Failed to load homepage script');
+    };
+    document.body.appendChild(script);
+});
+</script>
+{% endblock %}
