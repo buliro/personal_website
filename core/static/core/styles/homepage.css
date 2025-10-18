@@ -358,7 +358,7 @@ figure:first-child .article-extract {
 #podcast section {
     position: relative;
     z-index: 1;
-    background: url('/static/core/media/podBg.jpg') center no-repeat;
+    background: url('/static/core/media/backdrop.webp') center no-repeat;
     background-size: cover;
     width: 100%;
     height: 620px;
@@ -513,7 +513,7 @@ figure:first-child .article-extract {
 }
 
 .projects-wrapper {
-    border: 2px solid var(--primary-color-barely-black);
+    border: 1px solid var(--primary-color-blue);
     border-radius: 12px;
     background: var(--color-black);
     overflow: hidden;
@@ -533,7 +533,7 @@ figure:first-child .article-extract {
 }
 
 .project-item:hover {
-    background: rgba(0, 255, 136, 0.02);
+    background: var(--color-almost-black);
 }
 
 .project-summary {
@@ -542,7 +542,7 @@ figure:first-child .article-extract {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background:  rgba(0, 255, 136, 0.1);
+    background:  var(--bg-primary);
     border: none;
     outline: none;
     transition: background-color 0.3s ease;
@@ -559,7 +559,7 @@ figure:first-child .article-extract {
 }
 
 .project-summary:hover {
-    background: var(--color-barely-gray-dark);
+    background: var(--color-almost-black);
 }
 
 .project-title {
@@ -583,6 +583,10 @@ figure:first-child .article-extract {
 
 .project-item[open] .toggle-icon {
     color: var(--color-white);
+}
+
+.project-item[open] .project-summary {
+    background: var(--color-almost-black);
 }
 
 .project-content {

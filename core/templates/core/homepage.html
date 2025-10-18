@@ -51,10 +51,20 @@
                             {% endif %}
                         </div>
                         <figcaption class="txt-box">
-                            <p class="article-category">{{ article.category }}<br></p>
-                            <h2 class="article-title">{{ article.title }}</h2>
-                            <p class="article-extract"><br>{{ article.extract }}<br></p>
-                            <a href="{% url 'core:article' pk=article.id slug=article.slug %}">Read more</a>
+                            <a class="article-hotlink" href="{% url 'core:article' pk=article.id slug=article.slug %}">
+                                <p class="article-category">{{ article.category }}<br></p>
+                                <h2 class="article-title">{{ article.title }}</h2>
+                                <p class="article-extract"><br>{{ article.extract }}<br></p>
+                                <br/>
+                                <a class="sidelink" href="{% url 'core:article' pk=article.id slug=article.slug %}">
+                                    <span>Read more</span>
+                                    <svg class="arrow-svg" viewBox="0 0 10 14">
+                                        <line class="arrow-line" x1="0" y1="7" x2="10" y2="7" stroke-width="2" />
+                                        <line class="arrow-arm" x1="5" y1="0" x2="10" y2="7" stroke-width="2" />
+                                        <line class="arrow-arm" x1="5" y1="14" x2="10" y2="7" stroke-width="2" />
+                                    </svg>
+                                </a>
+                            </a>
                         </figcaption>
                     </figure>
                     {% endfor %}
@@ -190,7 +200,7 @@
                 <div class="title-divider"></div>
                 <p>
                     Apart from his technological pursuits, Leroy, who goes by his mononym LERB, is a renowned underground DJ.
-                    His ascent in the vibrant Nairobi underground music scene began with a fierce deejay competition where he soared to the top three, marking the inception of a journey that led him to coveted residencies. 
+                    His ascent in the vibrant Nairobi underground music scene began with a fierce deejay competition, marking the inception of a journey that led him to coveted residencies. 
                     LERB wasn't versed in Djing at the time, but would go on to become a semi-regular DJ in Nairobi's underground party circuit to captivating audiences on international stages. 
                     Additionally, his skillful performances have reached a vast listenership through radio broadcasts, touching the hearts of thousands.
                 </p>

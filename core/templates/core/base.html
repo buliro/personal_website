@@ -116,13 +116,13 @@
             <p>Javascript not supported on your browser, please enable Javascript in order to fully utilize the website</p>
         </noscript>
         <div class="pagebody">
-            <header class="header"">
+            <header class="header">
                 <div class="container container-header">
                     <a href="{% url 'core:home' %}">
                         <img class="logoimg" src="{% static 'core/media/lbwhite.svg' %}" alt="logo" style="width: auto; height: 14px;">
                     </a>
                     <nav class="navmenu">
-                        <a href="https://leroysbn.github.io/work/" target="_blank">WORK</a>
+                        {#<a href="https://leroysbn.github.io/work/" target="_blank">WORK</a>#}
                         {% block navmenu %}
                         {% endblock navmenu %}
                     </nav>
@@ -181,7 +181,7 @@
                 <div class="footer-padding footer-divider">
                     <div class="footnotes_l footnotes-wrapper">
                         <ul>
-                            <li><a href="https://leroysbn.github.io/work/" target="_blank">Work</a></li>
+                            {#<li><a href="https://leroysbn.github.io/work/" target="_blank">Work</a></li>#}
                             <li><a href="{% url 'core:blog' %}">Logs</a></li>
                             <li><a href="{% url 'core:home' %}#podcast">Podcast</a></li>
                             <li><a href="{% url 'core:home' %}#music">Music</a></li>

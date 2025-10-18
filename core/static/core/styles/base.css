@@ -45,15 +45,18 @@
     /* COLORS */
     --color-black: #000;
     --color-white: #ffffff;
-    --primary-color-blue: #168dd9;
+    --primary-color-blue: #168dd9 !important;
     --primary-color-green: #7dba5c;
     --primary-color-barely-black: #1A1A1A;
     --color-almost-black: #04525634;
-    --color-barely-white: #ededed;
+    --color-barely-white: #EDEDED;
     --color-almost-gray-light: #818181;
     --color-almost-gray-dark: #848387;
     --color-barely-gray-dark: #929292;
     --color-barely-gray-light: #92a1a6;
+    --color-background: #171A23;
+
+    --bg-primary: #0a0a0a;
 
     
     /* FONT */
@@ -228,7 +231,7 @@ noscript > p {
     position: -webkit-sticky;
     top: 0;
     width: 100%;
-    background-color: #171a23;
+    background-color: var(--color-background);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     z-index: 3;
