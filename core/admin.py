@@ -28,7 +28,32 @@ admin.site.register(Stat, StatAdmin)
 
 class ArticleAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('title',),}
-    list_display = ('id', 'title', 'category', 'publishdate', 'status')
+    list_display = ('id', 'title', 'category', 'writer', 'publishdate', 'status', 'likes', 'viewCount')
+    list_filter = ('status', 'category', 'publishdate', 'writer')
+    search_fields = ('title', 'extract', 'content', 'writer')
+    readonly_fields = ('viewCount', 'likes')
+    fieldsets = (
+        ('Basic Information', {
+            'fields': ('title', 'slug', 'writer', 'category')
+        }),
+        ('Content', {
+            'fields': ('extract', 'content')
+        }),
+        ('Media', {
+            'fields': ('featureimage', 'featureimageURI')
+        }),
+        ('Publishing', {
+            'fields': ('status', 'publishdate', 'credit')
+        }),
+        ('Tags & SEO', {
+            'fields': ('tags',)
+        }),
+        ('Statistics', {
+            'fields': ('viewCount', 'likes'),
+            'classes': ('collapse',)
+        }),
+    )
+    filter_horizontal = ('tags',)
 admin.site.register(Article, ArticleAdmin)
 
 class CommentAdmin(admin.ModelAdmin):

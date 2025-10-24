@@ -22,14 +22,18 @@ INSTALLED_APPS = [
     'django.contrib.sitemaps',
     'account',
     'core',
+    'api',
     # 'store',
     
     # Addons
     'ckeditor',
     # 'django_ckeditor_5',
+    'rest_framework',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django_session_timeout.middleware.SessionTimeoutMiddleware',
@@ -121,7 +125,14 @@ MESSAGE_STORAGE = 'django.contrib.messages.storage.fallback.FallbackStorage'
 
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-# STATICFILES_DIRS = [ os.path.join(BASE_DIR, 'static_cdn'), ]
+
+# React build configuration
+REACT_BUILD_DIR = os.path.join(BASE_DIR, 'react_build')
+
+STATICFILES_DIRS = [ os.path.join(BASE_DIR, 'static_cdn'), ]
+
+# Add React build directory to templates after it's defined
+TEMPLATES[0]['DIRS'].append(REACT_BUILD_DIR)
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -162,3 +173,41 @@ EMAIL_HOST = os.getenv('SMPT-HOST')
 EMAIL_PORT = os.getenv('SMPT-PORT')
 EMAIL_HOST_USER = os.getenv('SMPT-USER')
 EMAIL_HOST_PASSWORD = os.getenv('SMPT-PWD')
+
+# Django REST Framework Configuration
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
+    ],
+}
+
+# CORS Configuration for React Frontend
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5000",
+    "http://127.0.0.1:5000",
+]
+
+CORS_ALLOW_METHODS = (
+    # "DELETE",
+    "GET",
+    # "OPTIONS",
+    # "PATCH",
+    # "POST",
+    # "PUT",
+)
+
+CORS_ALLOW_CREDENTIALS = True
+
+# For development only - remove in production
+if os.getenv('ENVIRONMENT') == "development":
+    CORS_ALLOW_ALL_ORIGINS = True
