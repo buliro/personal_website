@@ -1,18 +1,18 @@
-name: leroybuliro
+name: personal-web-app
 
 services:
   webapp:
     build: .
-    container_name: lb-django-app
+    container_name: pwa-django-app
     restart: unless-stopped
     command: >
       sh -c "python manage.py makemigrations && python manage.py migrate &&
-             python manage.py runserver 0.0.0.0:8000"
+             python manage.py collectstatic --no-input && python manage.py runserver 0.0.0.0:8000"
     ports:
       - name: web
         target: 8000
         host_ip: 127.0.0.1
-        published: 8080
+        published: 5000
         protocol: tcp
         app_protocol: http
         mode: host
@@ -27,17 +27,19 @@ services:
     depends_on:
       - mysql
     networks:
-      - lb-backend-network
+      - pwa-network
     volumes:
       - .:/usr/src/app
+      - static_volume:/usr/src/app/static
+      - media_volume:/usr/src/app/media
   
   mysql:
     image: mysql:9.2.0
-    container_name: lb-mysql-primary
+    container_name: pwa-mysql9
     restart: unless-stopped
     ports:
       - name: db
-        target: 33060
+        target: 3306
         host_ip: 127.0.0.1
         published: ${DBport}
         protocol: tcp
@@ -49,13 +51,15 @@ services:
       MYSQL_USER: ${DBuser}
       MYSQL_PASSWORD: ${DBpwd}
     networks:
-      - lb-backend-network
+      - pwa-network
     volumes:
-      - mysql-data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
       - ./scripts/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql
 
 networks:
-  lb-backend-network:
+  pwa-network:
 
 volumes:
-  mysql-data:
+  mysql_data:
+  static_volume:
+  media_volume:
