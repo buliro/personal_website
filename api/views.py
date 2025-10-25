@@ -1,19 +1,20 @@
+from django.contrib.contenttypes.models import ContentType
+from django.shortcuts import get_object_or_404
 from rest_framework import viewsets, status, permissions
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from django.shortcuts import get_object_or_404
-from django.contrib.contenttypes.models import ContentType
+
 from core.models import (
     Article, ArticleCategory, ArticleTag, ArticleStat,
-    Comment, Event, Feedback, Mailing, Stat
+    Comment, Event, Feedback, Mailing
 )
+from core.utils import get_client_ip
 from .serializers import (
     ArticleSerializer, ArticleListSerializer, ArticleCategorySerializer,
     ArticleTagSerializer, CommentSerializer, EventSerializer,
     FeedbackSerializer, MailingSerializer, StatSerializer,
     ArticleStatSerializer
 )
-from core.utils import get_client_ip
 
 
 class ArticleViewSet(viewsets.ModelViewSet):

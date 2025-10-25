@@ -129,7 +129,10 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 # React build configuration
 REACT_BUILD_DIR = os.path.join(BASE_DIR, 'react_build')
 
-STATICFILES_DIRS = [ os.path.join(BASE_DIR, 'static_cdn'), ]
+STATICFILES_DIRS = [
+    # os.path.join(BASE_DIR, 'static_cdn'),
+    os.path.join(REACT_BUILD_DIR, 'static'),
+]
 
 # Add React build directory to templates after it's defined
 TEMPLATES[0]['DIRS'].append(REACT_BUILD_DIR)
@@ -190,24 +193,3 @@ REST_FRAMEWORK = {
         'rest_framework.renderers.BrowsableAPIRenderer',
     ],
 }
-
-# CORS Configuration for React Frontend
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5000",
-    "http://127.0.0.1:5000",
-]
-
-CORS_ALLOW_METHODS = (
-    # "DELETE",
-    "GET",
-    # "OPTIONS",
-    # "PATCH",
-    # "POST",
-    # "PUT",
-)
-
-CORS_ALLOW_CREDENTIALS = True
-
-# For development only - remove in production
-if os.getenv('ENVIRONMENT') == "development":
-    CORS_ALLOW_ALL_ORIGINS = True
