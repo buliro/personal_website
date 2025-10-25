@@ -10,11 +10,11 @@ urlpatterns = [
     path('account/', include('django.contrib.auth.urls')),
     path('account/',include('account.urls')),
     path('api/', include('api.urls')),
-    path('', include('core.urls')),
+    path('/', include('core.urls')),
     # path('shop/', include('store.urls')),
 
     # React app routes (catch-all - must be last)
-    path('react/', react_app, name='react_home'),
+    path('', react_app, name='react_home'),
     re_path(r'^(?P<path>(?!static|media).*)/?$', react_catch_all, name='react_catch_all'),
 ]
 urlpatterns+= static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

@@ -30,12 +30,9 @@ EMAIL_USE_TLS = True
 
 # CORS Configuration
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://localhost:5000",
-    "http://127.0.0.1:3000",
-    "http://127.0.0.1:5000",
-    "https://leroybuliro.com",
-    "https://www.leroybuliro.com",
+    # "https://leroybuliro.com",
+    # "https://www.leroybuliro.com",
+    "https://leroybuliro.pythonanywhere.com",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
