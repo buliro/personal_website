@@ -1,20 +1,22 @@
 from django.contrib.contenttypes.models import ContentType
+from django.contrib.auth import authenticate, login, logout, get_user_model
+from django.middleware.csrf import get_token
 from django.shortcuts import get_object_or_404
+from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import viewsets, status, permissions
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.response import Response
-
 from core.models import (
     Article, ArticleCategory, ArticleTag, ArticleStat,
     Comment, Event, Feedback, Mailing
 )
-from core.utils import get_client_ip
 from .serializers import (
     ArticleSerializer, ArticleListSerializer, ArticleCategorySerializer,
     ArticleTagSerializer, CommentSerializer, EventSerializer,
     FeedbackSerializer, MailingSerializer, StatSerializer,
     ArticleStatSerializer
 )
+from core.utils import get_client_ip
 
 
 class ArticleViewSet(viewsets.ModelViewSet):
@@ -140,7 +142,6 @@ class CreateOnlyModelViewSet(viewsets.ModelViewSet):
     """
     A viewset that only allows creating instances.
     """
-
     def list(self, request, *args, **kwargs):
         return Response(status=status.HTTP_405_METHOD_NOT_ALLOWED)
 
@@ -173,3 +174,85 @@ class MailingViewSet(CreateOnlyModelViewSet):
     queryset = Mailing.objects.all()
     serializer_class = MailingSerializer
     permission_classes = [permissions.AllowAny]
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+@ensure_csrf_cookie
+def get_csrf_token(request):
+    """
+    Get CSRF token for form submissions
+    """
+    csrf_token = get_token(request)
+    return Response({
+        'csrf_token': csrf_token,
+        'message': 'CSRF token retrieved successfully',
+    })
+
+
+@api_view(['POST'])
+@permission_classes([permissions.AllowAny])
+def auth_login(request):
+    """
+    Authenticate user with email and password
+    """
+    email = request.data.get('email')
+    password = request.data.get('password')
+
+    if not email or not password:
+        return Response({
+            'error': 'Email and password are required',
+        }, status=status.HTTP_400_BAD_REQUEST)
+
+    user = authenticate(request, email=email.lower(), password=password)
+
+    if user:
+        login(request, user)
+        return Response({
+            'user': {
+                'id': str(user.id),
+                'email': user.email,
+                'name': user.get_full_name() or user.username,
+                'is_staff': user.is_staff,
+            },
+            'message': 'Login successful',
+        })
+    else:
+        return Response({
+            'error': 'Invalid email or password'
+        }, status=status.HTTP_401_UNAUTHORIZED)
+
+
+@api_view(['POST'])
+@permission_classes([permissions.IsAuthenticated])
+def auth_logout(request):
+    """
+    Logout current user
+    """
+    logout(request)
+    return Response({
+        'message': 'Logout successful'
+    })
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def auth_user(request):
+    """
+    Get current authenticated user info
+    """
+    if request.user.is_authenticated:
+        return Response({
+            'user': {
+                'id': str(request.user.id),
+                'email': request.user.email,
+                'name': request.user.get_full_name() or request.user.username,
+                'is_staff': request.user.is_staff,
+            },
+            'is_authenticated': True
+        })
+    else:
+        return Response({
+            'user': None,
+            'is_authenticated': False
+        })

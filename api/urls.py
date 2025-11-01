@@ -20,6 +20,14 @@ urlpatterns = [
     path('health/', test_views.api_health_check, name='health_check'),
     path('info/', test_views.api_info, name='api_info'),
 
+    # CSRF token endpoint
+    path('csrf/', views.get_csrf_token, name='csrf_token'),
+
+    # Authentication endpoints
+    path('auth/login/', views.auth_login, name='auth_login'),
+    path('auth/logout/', views.auth_logout, name='auth_logout'),
+    path('auth/user/', views.auth_user, name='auth_user'),
+
     # Main API endpoints
     path('', include(router.urls)),
 

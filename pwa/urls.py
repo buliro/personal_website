@@ -3,22 +3,31 @@ from django.urls import path, re_path
 from django.urls.conf import include
 from django.conf.urls.static import static
 from django.conf import settings
+from django.views.static import serve
 from core.react_views import react_app, react_catch_all
 
 urlpatterns = [
+    # Admin and API routes (priority)
     path('webmaster-palace/', admin.site.urls),
     path('account/', include('django.contrib.auth.urls')),
     path('account/',include('account.urls')),
     path('api/', include('api.urls')),
-    path('/', include('core.urls')),
-    # path('shop/', include('store.urls')),
+
+    # Static files (explicit patterns to ensure proper MIME types)
+    re_path(r'^static/(?P<path>.*)$', serve, {'document_root': settings.STATIC_ROOT}),
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+
+    # Original Django views (prefixed to avoid conflicts)
+    path('home/', include('core.urls')),
 
     # React app routes (catch-all - must be last)
     path('', react_app, name='react_home'),
-    re_path(r'^(?P<path>(?!static|media).*)/?$', react_catch_all, name='react_catch_all'),
+    re_path(r'^(?P<path>(?!static/|media/|api/|webmaster-palace/|account/|django/).*)/?$', react_catch_all, name='react_catch_all'),
 ]
-urlpatterns+= static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-urlpatterns+= static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Note: Static files are now handled by explicit URL patterns above
+# urlpatterns+= static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+# urlpatterns+= static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 handler404 = 'core.errorviews.page404'
 handler500 = 'core.errorviews.page500'

@@ -30,8 +30,6 @@ EMAIL_USE_TLS = True
 
 # CORS Configuration
 CORS_ALLOWED_ORIGINS = [
-    # "https://leroybuliro.com",
-    # "https://www.leroybuliro.com",
     "https://leroybuliro.pythonanywhere.com",
 ]
 

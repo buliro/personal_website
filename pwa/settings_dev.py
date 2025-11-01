@@ -7,7 +7,6 @@ DEBUG = True
 ALLOWED_HOSTS = [
     '127.0.0.1',
     "localhost",
-    '192.168.88.21',
     os.getenv('PUBLIC-IP'),
 ]
 
