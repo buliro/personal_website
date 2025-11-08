@@ -16,7 +16,7 @@ from .serializers import (
     FeedbackSerializer, MailingSerializer, StatSerializer,
     ArticleStatSerializer
 )
-from core.utils import get_client_ip
+from .utils import get_client_ip
 
 
 class ArticleViewSet(viewsets.ModelViewSet):

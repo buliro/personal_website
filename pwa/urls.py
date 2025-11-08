@@ -17,9 +17,6 @@ urlpatterns = [
     re_path(r'^static/(?P<path>.*)$', serve, {'document_root': settings.STATIC_ROOT}),
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
 
-    # Original Django views (prefixed to avoid conflicts)
-    path('home/', include('core.urls')),
-
     # React app routes (catch-all - must be last)
     path('', react_app, name='react_home'),
     re_path(r'^(?P<path>(?!static/|media/|api/|webmaster-palace/|account/|django/).*)/?$', react_catch_all, name='react_catch_all'),
@@ -29,7 +26,7 @@ urlpatterns = [
 # urlpatterns+= static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 # urlpatterns+= static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-handler404 = 'core.errorviews.page404'
-handler500 = 'core.errorviews.page500'
-handler400 = 'core.errorviews.page404' # Bad request
+# handler404 = 'core.errorviews.page404'
+# handler500 = 'core.errorviews.page500'
+# handler400 = 'core.errorviews.page404' # Bad request
 # handler403 = 'mysite.views.my_custom_permission_denied_view' # Permission denied
