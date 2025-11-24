@@ -1,6 +1,7 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.conf import settings
+from django.utils._os import safe_join
+from django.views.static import serve as django_static_serve
 import os
 
 
@@ -39,8 +40,14 @@ def react_app(request):
 
 
 def react_catch_all(request, path=''):
-    """
-    Catch-all view for React Router routes
-    This handles client-side routing for React
-    """
+    """Serve static React assets or fall back to the SPA entrypoint."""
+    if path:
+        try:
+            file_path = safe_join(settings.REACT_BUILD_DIR, path)
+        except ValueError:
+            raise Http404("Invalid path")
+
+        if os.path.isfile(file_path):
+            return django_static_serve(request, path, document_root=settings.REACT_BUILD_DIR)
+
     return react_app(request)
