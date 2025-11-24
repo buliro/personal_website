@@ -3,6 +3,7 @@
 media_cdn/
 static_cdn/
 /static/
+.idea/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

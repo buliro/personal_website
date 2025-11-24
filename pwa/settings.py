@@ -7,6 +7,12 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # BASE_DIR = "leroybuliro.com"
 SECRET_KEY = os.getenv('PRIVATE-KEY')
 
+# React build configuration
+REACT_BUILD_DIR = os.path.join(BASE_DIR, 'react_build')
+
+# Angular build configuration
+ANGULAR_BUILD_DIR = os.path.join(BASE_DIR, 'angular_build/browser')
+
 if os.getenv('ENVIRONMENT') == "development":
     from pwa.settings_dev import *
 else:
@@ -50,7 +56,9 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [
-            os.path.join(BASE_DIR, 'templates'),
+            REACT_BUILD_DIR, # Home
+            ANGULAR_BUILD_DIR, # IT Consultation
+            os.path.join(BASE_DIR, 'templates'), # Admin panel
             ],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -126,16 +134,11 @@ MESSAGE_STORAGE = 'django.contrib.messages.storage.fallback.FallbackStorage'
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
-# React build configuration
-REACT_BUILD_DIR = os.path.join(BASE_DIR, 'react_build')
-
 STATICFILES_DIRS = [
     # os.path.join(BASE_DIR, 'static_cdn'),
     os.path.join(REACT_BUILD_DIR, 'static'),
+    os.path.join(ANGULAR_BUILD_DIR, 'assets'),
 ]
-
-# Add React build directory to templates after it's defined
-TEMPLATES[0]['DIRS'].append(REACT_BUILD_DIR)
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

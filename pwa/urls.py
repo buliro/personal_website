@@ -5,6 +5,7 @@ from django.conf.urls.static import static
 from django.conf import settings
 from django.views.static import serve
 from core.react_views import react_app, react_catch_all
+from core.angular_views import angular_app, angular_catch_all
 
 urlpatterns = [
     # Admin and API routes (priority)
@@ -16,6 +17,10 @@ urlpatterns = [
     # Static files (explicit patterns to ensure proper MIME types)
     re_path(r'^static/(?P<path>.*)$', serve, {'document_root': settings.STATIC_ROOT}),
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+
+    # Angular app routes
+    path('it-consultation/', angular_app, name='angular_home'),
+    re_path(r'^it-consultation/(?P<path>.*)$', angular_catch_all, name='angular_catch_all'),
 
     # React app routes (catch-all - must be last)
     path('', react_app, name='react_home'),
