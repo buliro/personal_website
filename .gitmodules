@@ -1,0 +1,3 @@
+[submodule "pwa_frontend"]
+	path = pwa_frontend
+	url = git@github.com:LeroySBN/pwa_frontend.git
