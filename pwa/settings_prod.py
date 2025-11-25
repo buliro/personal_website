@@ -8,6 +8,34 @@ ALLOWED_HOSTS = [
     os.getenv('DOMAIN'),
 ]
 
+# Content Security Policy (Report-Only while tuning)
+CSP_REPORT_ONLY = True
+CSP_DEFAULT_SRC = ("'self'",)
+CSP_SCRIPT_SRC = (
+    "'self'",
+)
+CSP_STYLE_SRC = (
+    "'self'",
+    'https://fonts.googleapis.com',
+)
+CSP_FONT_SRC = (
+    "'self'",
+    'https://fonts.gstatic.com',
+)
+CSP_IMG_SRC = (
+    "'self'",
+    'data:',
+)
+CSP_CONNECT_SRC = (
+    "'self'",
+    'https://leroybuliro.pythonanywhere.com',
+)
+CSP_MANIFEST_SRC = ("'self'",)
+CSP_OBJECT_SRC = ("'none'",)
+CSP_FRAME_ANCESTORS = ("'self'",)
+CSP_BASE_URI = ("'self'",)
+CSP_FORM_ACTION = ("'self'",)
+
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
 SECURE_SSL_REDIRECT = True
