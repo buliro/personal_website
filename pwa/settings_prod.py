@@ -8,37 +8,65 @@ ALLOWED_HOSTS = [
     os.getenv('DOMAIN'),
 ]
 
-# Content Security Policy (Report-Only while tuning)
-CSP_REPORT_ONLY = True
+# Content Security Policy (enforced)
+# Enforce policy instead of report-only mode.
+CSP_REPORT_ONLY = False
+
+# Default fallback for resource types without an explicit directive.
 CSP_DEFAULT_SRC = ("'self'",)
+
+# Allow scripts from same origin and Google Tag Manager (gtag.js).
 CSP_SCRIPT_SRC = (
     "'self'",
+    'https://www.googletagmanager.com',
 )
+
+# Permit styles from same origin and Google Fonts.
 CSP_STYLE_SRC = (
     "'self'",
     'https://fonts.googleapis.com',
 )
+
+# Permit font files from same origin and Google Fonts CDN.
 CSP_FONT_SRC = (
     "'self'",
     'https://fonts.gstatic.com',
 )
+
+# Allow images served locally or inlined as data URIs.
 CSP_IMG_SRC = (
     "'self'",
     'data:',
 )
+
+# Allow fetch/XHR connections to the API backend and Google Analytics endpoints.
 CSP_CONNECT_SRC = (
     "'self'",
     'https://leroybuliro.pythonanywhere.com',
+    'https://www.google-analytics.com',
 )
+
+# Restrict manifest loading to same origin (PWA manifest).
 CSP_MANIFEST_SRC = ("'self'",)
+
+# Disallow plugins such as Flash or Java.
 CSP_OBJECT_SRC = ("'none'",)
+
+# Ensure only same-origin pages can embed this site.
 CSP_FRAME_ANCESTORS = ("'self'",)
+
+# Restrict <base> tag to same origin to prevent URL rewriting attacks.
 CSP_BASE_URI = ("'self'",)
+
+# Only allow form submissions back to this origin.
 CSP_FORM_ACTION = ("'self'",)
 
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
 SECURE_SSL_REDIRECT = True
+
+# Prevent MIME-type sniffing (adds X-Content-Type-Options: nosniff).
+SECURE_CONTENT_TYPE_NOSNIFF = True
 
 CSRF_COOKIE_AGE = 4 * 30 * 24 * 60 * 60  # 4 months in seconds (approximation)
 CSRF_FAILURE_VIEW = 'core.errorviews.csrf_failure'
@@ -50,7 +78,8 @@ SESSION_TIMEOUT_REDIRECT = "/"
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-SECURE_HSTS_SECONDS = 0
+# HTTP Strict Transport Security: pin HTTPS for one year, cover subdomains, and request preload.
+SECURE_HSTS_SECONDS = 31536000  # 1 year
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 
