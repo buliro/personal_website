@@ -6,6 +6,7 @@ from django.conf import settings
 from django.views.static import serve
 from core.react_views import react_app, react_catch_all
 from core.angular_views import angular_app, angular_catch_all
+from shop.views import secure_graphql_view
 
 urlpatterns = [
     # Admin and API routes (priority)
@@ -13,6 +14,7 @@ urlpatterns = [
     path('account/', include('django.contrib.auth.urls')),
     path('account/',include('account.urls')),
     path('api/', include('api.urls')),
+    path('api/shop/graphql/', secure_graphql_view, name='shop-graphql'),
 
     # Static files (explicit patterns to ensure proper MIME types)
     re_path(r'^static/(?P<path>.*)$', serve, {'document_root': settings.STATIC_ROOT}),

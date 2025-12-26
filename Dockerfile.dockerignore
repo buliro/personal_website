@@ -1,0 +1,8 @@
+.env
+venv/
+virtualenv/
+__pycache__/
+Dockerfile
+pwa_frontend
+.git*
+cloudbuild.yaml

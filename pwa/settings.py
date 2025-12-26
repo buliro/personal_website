@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     'account',
     'core',
     'api',
+    'shop',
     # 'store',
     
     # Addons
@@ -37,6 +38,7 @@ INSTALLED_APPS = [
     # 'django_ckeditor_5',
     'rest_framework',
     'corsheaders',
+    'graphene_django',
 ]
 
 MIDDLEWARE = [
@@ -159,6 +161,13 @@ TEMP = os.path.join(BASE_DIR, 'media_cdn/temp')
 # AWS_STORAGE_BUCKET_NAME = os.getenv('')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+GRAPHENE = {
+    'SCHEMA': 'shop.schema.schema',
+}
+
+GRAPHQL_MAX_DEPTH = 6
+GRAPHQL_QUERY_MAX_LENGTH = 4000
 
 CKEDITOR_CONFIGS = {
     'full_editor': {
