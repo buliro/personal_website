@@ -8,58 +8,38 @@ ALLOWED_HOSTS = [
     os.getenv('DOMAIN'),
 ]
 
-# Content Security Policy (enforced)
-# Enforce policy instead of report-only mode.
-CSP_REPORT_ONLY = False
-
-# Default fallback for resource types without an explicit directive.
-CSP_DEFAULT_SRC = ("'self'",)
-
-# Allow scripts from same origin and Google Tag Manager (gtag.js).
-CSP_SCRIPT_SRC = (
-    "'self'",
-    'https://www.googletagmanager.com',
-)
-
-# Permit styles from same origin and Google Fonts.
-CSP_STYLE_SRC = (
-    "'self'",
-    'https://fonts.googleapis.com',
-)
-
-# Permit font files from same origin and Google Fonts CDN.
-CSP_FONT_SRC = (
-    "'self'",
-    'https://fonts.gstatic.com',
-)
-
-# Allow images served locally or inlined as data URIs.
-CSP_IMG_SRC = (
-    "'self'",
-    'data:',
-)
-
-# Allow fetch/XHR connections to the API backend and Google Analytics endpoints.
-CSP_CONNECT_SRC = (
-    "'self'",
-    'https://leroybuliro.pythonanywhere.com',
-    'https://www.google-analytics.com',
-)
-
-# Restrict manifest loading to same origin (PWA manifest).
-CSP_MANIFEST_SRC = ("'self'",)
-
-# Disallow plugins such as Flash or Java.
-CSP_OBJECT_SRC = ("'none'",)
-
-# Ensure only same-origin pages can embed this site.
-CSP_FRAME_ANCESTORS = ("'self'",)
-
-# Restrict <base> tag to same origin to prevent URL rewriting attacks.
-CSP_BASE_URI = ("'self'",)
-
-# Only allow form submissions back to this origin.
-CSP_FORM_ACTION = ("'self'",)
+CONTENT_SECURITY_POLICY = {
+    'REPORT_ONLY': False,
+    'DIRECTIVES': {
+        'default-src': ("'self'",),
+        'script-src': (
+            "'self'",
+            'https://www.googletagmanager.com',
+        ),
+        'style-src': (
+            "'self'",
+            'https://fonts.googleapis.com',
+        ),
+        'font-src': (
+            "'self'",
+            'https://fonts.gstatic.com',
+        ),
+        'img-src': (
+            "'self'",
+            'data:',
+        ),
+        'connect-src': (
+            "'self'",
+            'https://leroybuliro.pythonanywhere.com',
+            'https://www.google-analytics.com',
+        ),
+        'manifest-src': ("'self'",),
+        'object-src': ("'none'",),
+        'frame-ancestors': ("'self'",),
+        'base-uri': ("'self'",),
+        'form-action': ("'self'",),
+    },
+}
 
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
