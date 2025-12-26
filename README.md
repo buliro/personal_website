@@ -12,7 +12,9 @@ Make sure you have the file `.env` with the correct value.
 
 Run the command below to start the app container.
 
-`docker compose --env-file .env up --build -d`
+`docker build --build-arg DATA_VERSION=2.0.0 --build-arg GIT_COMMIT=$(git rev-parse HEAD)`
+
+`docker compose --env-file .env up -d`
 
 Confirm that the container is running using the ps command
 
