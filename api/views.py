@@ -158,22 +158,22 @@ class CreateOnlyModelViewSet(viewsets.ModelViewSet):
         return Response(status=status.HTTP_405_METHOD_NOT_ALLOWED)
 
 
-class FeedbackViewSet(CreateOnlyModelViewSet):
-    """
-    ViewSet for Feedback model (create-only)
-    """
-    queryset = Feedback.objects.all()
-    serializer_class = FeedbackSerializer
-    permission_classes = [permissions.AllowAny]
+# class FeedbackViewSet(CreateOnlyModelViewSet):
+#     """
+#     ViewSet for Feedback model (create-only)
+#     """
+#     queryset = Feedback.objects.all()
+#     serializer_class = FeedbackSerializer
+#     permission_classes = [permissions.AllowAny]
 
 
-class MailingViewSet(CreateOnlyModelViewSet):
-    """
-    ViewSet for Mailing model (create-only for newsletter signup)
-    """
-    queryset = Mailing.objects.all()
-    serializer_class = MailingSerializer
-    permission_classes = [permissions.AllowAny]
+# class MailingViewSet(CreateOnlyModelViewSet):
+#     """
+#     ViewSet for Mailing model (create-only for newsletter signup)
+#     """
+#     queryset = Mailing.objects.all()
+#     serializer_class = MailingSerializer
+#     permission_classes = [permissions.AllowAny]
 
 
 @api_view(['GET'])
