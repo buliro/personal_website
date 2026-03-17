@@ -63,7 +63,8 @@ CONTENT_SECURITY_POLICY = {
         ),
         'connect-src': (
             "'self'",
-            'https://leroybuliro.pythonanywhere.com',
+            os.getenv('DOMAIN'),
+            'https://leroybuliro.vercel.app/',
             'https://www.google-analytics.com',
         ),
         'manifest-src': ("'self'",),
@@ -100,7 +101,8 @@ EMAIL_USE_TLS = True
 
 # CORS Configuration
 CORS_ALLOWED_ORIGINS = [
-    "https://leroybuliro.pythonanywhere.com",
+    os.getenv('DOMAIN'),
+    'https://leroybuliro.vercel.app',
 ]
 
 CORS_ALLOW_CREDENTIALS = True
