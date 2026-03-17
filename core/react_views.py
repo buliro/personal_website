@@ -21,16 +21,10 @@ def react_app(request):
         return HttpResponse(
             """
             <html>
-            <head><title>React App Not Found</title></head>
+            <head><title>App Permanently Moved</title></head>
             <body>
-                <h1>React App Not Found</h1>
-                <p>The React build files are not available.</p>
-                <p>Please ensure:</p>
-                <ul>
-                    <li>React app has been built: <code>npm run build</code></li>
-                    <li>Build files are copied to the container</li>
-                    <li>Django settings are configured correctly</li>
-                </ul>
+                <h1>Permanently Moved</h1>
+                <p>The app has a new home. Click <a href="https://leroybuliro.vercel.app/">here</a> to visit the new location.</p>
                 <p><a href="/api/">Visit API Documentation</a></p>
             </body>
             </html>

@@ -25,7 +25,7 @@ urlpatterns = [
     # re_path(r'^it-consultation/(?P<path>.*)$', angular_catch_all, name='angular_catch_all'),
 
     # React app routes (catch-all - must be last)
-    # path('', react_app, name='react_home'),
+    path('', react_app, name='react_home'),
     # re_path(r'^(?P<path>(?!static/|media/|api/|webmaster-palace/|account/|django/).*)/?$', react_catch_all, name='react_catch_all'),
 ]
 
