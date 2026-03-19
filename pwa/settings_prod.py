@@ -75,15 +75,21 @@ CONTENT_SECURITY_POLICY = {
     },
 }
 
-CSRF_COOKIE_SECURE = True
-SESSION_COOKIE_SECURE = True
 SECURE_SSL_REDIRECT = True
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://leroybuliro.vercel.app',
+]
+
+CSRF_COOKIE_SAMESITE = 'None'
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SAMESITE = 'None'
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_AGE = 4 * 30 * 24 * 60 * 60  # 4 months in seconds (approximation)
+# CSRF_FAILURE_VIEW = 'core.errorviews.csrf_failure'
 
 # Prevent MIME-type sniffing (adds X-Content-Type-Options: nosniff).
 SECURE_CONTENT_TYPE_NOSNIFF = True
-
-CSRF_COOKIE_AGE = 4 * 30 * 24 * 60 * 60  # 4 months in seconds (approximation)
-# CSRF_FAILURE_VIEW = 'core.errorviews.csrf_failure'
 
 SESSION_EXPIRE_SECONDS = 2 * 60 * 60 #2hrs
 SESSION_EXPIRE_AFTER_LAST_ACTIVITY = True
