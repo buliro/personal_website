@@ -5,7 +5,7 @@ from typing import List
 from django.conf import settings
 from django.http import HttpResponseBadRequest, HttpResponseNotAllowed
 from django.utils.decorators import method_decorator
-from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.csrf import csrf_exempt
 
 from graphene_django.views import GraphQLView
 
@@ -14,7 +14,8 @@ from .schema import schema
 MAX_QUERY_LENGTH = getattr(settings, "GRAPHQL_QUERY_MAX_LENGTH", 4096)
 
 
-@method_decorator(csrf_protect, name="dispatch")
+@method_decorator(csrf_exempt, name="dispatch")
+# @method_decorator(csrf_protect, name="dispatch")
 class SecureGraphQLView(GraphQLView):
     """GraphQL view hardened with OWASP-inspired safeguards."""
 
