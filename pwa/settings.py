@@ -78,21 +78,34 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'pwa.wsgi.application'
 
-DATABASES = {
-    'default': {
-        # 'ENGINE': 'django.db.backends.mysql',
-        'ENGINE': 'mysql.connector.django',
-        'NAME': os.getenv('DBname'),
-        'USER': os.getenv('DBuser'),
-        'PASSWORD': os.getenv('DBpwd'),
-        'HOST': os.getenv('DBhost'),
-        'PORT': os.getenv('DBport'),
-        'OPTIONS': {
-            'sql_mode': "STRICT_TRANS_TABLES",
-            "init_command": "SET default_storage_engine=INNODB",
-            'charset': 'utf8mb4',
-        }
+USE_SQLITE_AS_DEFAULT = os.getenv('USE_SQLITE_AS_DEFAULT', 'False').lower() in ('1', 'true', 'yes')
+SQLITE_DB_NAME = os.getenv('SQLITE_DB_NAME', 'db.sqlite3')
+SQLITE_DB_PATH = os.getenv('SQLITE_DB_PATH', os.path.join(BASE_DIR, SQLITE_DB_NAME))
+
+MYSQL_DATABASE_CONFIG = {
+    # 'ENGINE': 'django.db.backends.mysql',
+    'ENGINE': 'mysql.connector.django',
+    'NAME': os.getenv('DBname'),
+    'USER': os.getenv('DBuser'),
+    'PASSWORD': os.getenv('DBpwd'),
+    'HOST': os.getenv('DBhost'),
+    'PORT': os.getenv('DBport'),
+    'OPTIONS': {
+        'sql_mode': "STRICT_TRANS_TABLES",
+        "init_command": "SET default_storage_engine=INNODB",
+        'charset': 'utf8mb4',
     }
+}
+
+SQLITE_DATABASE_CONFIG = {
+    'ENGINE': 'django.db.backends.sqlite3',
+    'NAME': SQLITE_DB_PATH,
+}
+
+DATABASES = {
+    'default': SQLITE_DATABASE_CONFIG if USE_SQLITE_AS_DEFAULT else MYSQL_DATABASE_CONFIG,
+    'mysql': MYSQL_DATABASE_CONFIG,
+    'sqlite': SQLITE_DATABASE_CONFIG,
 }
 
 AUTH_PASSWORD_VALIDATORS = [

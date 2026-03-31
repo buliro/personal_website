@@ -78,7 +78,9 @@ CONTENT_SECURITY_POLICY = {
 SECURE_SSL_REDIRECT = True
 
 CSRF_TRUSTED_ORIGINS = [
+    'https://leroybuliro.vercel.app/*',
     'https://leroybuliro.vercel.app',
+    os.getenv('DOMAIN'),
 ]
 
 CSRF_COOKIE_SAMESITE = 'None'
