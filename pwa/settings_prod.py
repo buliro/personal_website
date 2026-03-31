@@ -80,7 +80,8 @@ SECURE_SSL_REDIRECT = True
 CSRF_TRUSTED_ORIGINS = [
     'https://leroybuliro.vercel.app/*',
     'https://leroybuliro.vercel.app',
-    os.getenv('DOMAIN'),
+    'https://www.googletagmanager.com',
+    'https://www.google-analytics.com',
 ]
 
 CSRF_COOKIE_SAMESITE = 'None'
