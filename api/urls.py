@@ -10,7 +10,7 @@ router.register(r'categories', views.ArticleCategoryViewSet)
 router.register(r'tags', views.ArticleTagViewSet)
 router.register(r'comments', views.CommentViewSet)
 router.register(r'events', views.EventViewSet)
-# router.register(r'feedback', views.FeedbackViewSet)
+router.register(r'feedback', views.FeedbackViewSet)
 # router.register(r'mailing', views.MailingViewSet)
 
 app_name = 'api'
