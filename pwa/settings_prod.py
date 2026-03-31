@@ -75,6 +75,52 @@ CONTENT_SECURITY_POLICY = {
     },
 }
 
+ADMIN_CSP_PATH_PREFIX = '/webmaster-palace/'
+
+ADMIN_CONTENT_SECURITY_POLICY = {
+    'REPORT_ONLY': False,
+    'DIRECTIVES': {
+        'default-src': ("'self'",),
+        'script-src': (
+            "'self'",
+            "'unsafe-inline'",
+            "'unsafe-eval'",
+            "'unsafe-hashes'",
+            'https://www.googletagmanager.com',
+        ),
+        'style-src': (
+            "'self'",
+            "'unsafe-inline'",
+            'https://fonts.googleapis.com',
+        ),
+        'style-src-elem': (
+            "'self'",
+            "'unsafe-inline'",
+            'https://fonts.googleapis.com',
+        ),
+        'font-src': (
+            "'self'",
+            'https://fonts.gstatic.com',
+        ),
+        'img-src': (
+            "'self'",
+            'data:',
+            'blob:',
+        ),
+        'connect-src': (
+            "'self'",
+            os.getenv('DOMAIN'),
+            'https://leroybuliro.vercel.app/',
+            'https://www.google-analytics.com',
+        ),
+        'manifest-src': ("'self'",),
+        'object-src': ("'none'",),
+        'frame-ancestors': ("'self'",),
+        'base-uri': ("'self'",),
+        'form-action': ("'self'",),
+    },
+}
+
 SECURE_SSL_REDIRECT = True
 
 CSRF_TRUSTED_ORIGINS = [
