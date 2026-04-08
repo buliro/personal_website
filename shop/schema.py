@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+import json
 
 import graphene
 from django.conf import settings
@@ -10,6 +11,24 @@ from graphql import GraphQLError
 
 from .models import Product, Category, ProductMedia
 from .utils.currency import convert_amount, SUPPORTED_CURRENCIES
+
+
+def normalize_string_list(value) -> list[str]:
+    """Return a predictable list of strings from JSONField-backed values."""
+    if value is None or value == "":
+        return []
+
+    if isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+        except json.JSONDecodeError:
+            return [value]
+        return normalize_string_list(parsed)
+
+    if isinstance(value, (list, tuple)):
+        return [str(item) for item in value if item not in (None, "")]
+
+    return [str(value)]
 
 
 class ProductMediaType(DjangoObjectType):
@@ -25,6 +44,9 @@ class CategoryType(DjangoObjectType):
 
 
 class ProductType(DjangoObjectType):
+    features = graphene.List(graphene.String, description="Product feature highlights")
+    badges = graphene.List(graphene.String, description="Display badges for merchandising")
+    colors = graphene.List(graphene.String, description="Available color labels")
     images = graphene.List(graphene.String, description="Ordered gallery images for the product")
     available_inventory = graphene.Int(description="Available sellable inventory")
     primary_image = graphene.String(description="Primary media asset URL")
@@ -60,6 +82,15 @@ class ProductType(DjangoObjectType):
         if hasattr(self, "prefetched_media"):
             return [media.image_url for media in self.prefetched_media]
         return list(self.media.order_by("position").values_list("image_url", flat=True))
+
+    def resolve_features(self, info):
+        return normalize_string_list(getattr(self, "features", []))
+
+    def resolve_badges(self, info):
+        return normalize_string_list(getattr(self, "badges", []))
+
+    def resolve_colors(self, info):
+        return normalize_string_list(getattr(self, "colors", []))
 
     def resolve_available_inventory(self, info):
         return self.available_inventory
