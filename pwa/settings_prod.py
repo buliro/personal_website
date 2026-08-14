@@ -150,7 +150,6 @@ ADMIN_CONTENT_SECURITY_POLICY = {
 # Which origins may make cross-origin requests? | What browser permissions are granted?
 CORS_ALLOWED_ORIGINS = [
     'https://leroybuliro.vercel.app',
-    'https://pagead2.googlesyndication.com',
 ]
 
 CORS_ALLOW_CREDENTIALS = True
