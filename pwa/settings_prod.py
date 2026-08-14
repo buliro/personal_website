@@ -34,6 +34,7 @@ CONTENT_SECURITY_POLICY = {
             'https://lbapi.pythonanywhere.com',
             'https://leroybuliro.vercel.app',
             'https://www.google-analytics.com',
+            'https://pagead2.googlesyndication.com',
             'https://*.google-analytics.com',
             'https://*.googlesyndication.com',
             'https://*.doubleclick.net',
@@ -44,12 +45,13 @@ CONTENT_SECURITY_POLICY = {
             # "'sha256-ZswfTY7H35rbv8WC7NXBoiC7WNu86vSzCDChNWwZZDM='",
             # "'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='",
             'https://www.googletagmanager.com',
-            'https://pagead2.googlesyndication.com',
+            # 'https://pagead2.googlesyndication.com',
+            'https://*.googlesyndication.com',
         ),
         'frame-src': (
             "'self'",
-            'https://googleads.g.doubleclick.net',
-            'https://pagead2.googlesyndication.com',
+            'https://*.doubleclick.net',
+            'https://*.googlesyndication.com',
         ),
         'style-src': (
             "'self'",
@@ -92,10 +94,9 @@ CONTENT_SECURITY_POLICY = {
         'img-src': (
             "'self'",
             'data:',
-            # 'https://*.googleusercontent.com',
+            'https://*.googleusercontent.com',
             'https://*.googlesyndication.com',
             'https://*.doubleclick.net',
-            'https://*.adtrafficquality.google'
         ),
         'manifest-src': ("'self'",),
     },
@@ -109,7 +110,7 @@ ADMIN_CONTENT_SECURITY_POLICY = {
         'default-src': ("'self'",),
         'script-src': (
             "'self'",
-            "'unsafe-inline'",
+            # "'unsafe-inline'",
             # "'unsafe-eval'",
             "'unsafe-hashes'",
             'https://www.googletagmanager.com',
@@ -188,14 +189,14 @@ CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SAMESITE = 'None'
 SESSION_COOKIE_SECURE = True
 
-CSRF_COOKIE_AGE = 4 * 30 * 24 * 60 * 60  # 4 months in seconds (approximation)
+CSRF_COOKIE_AGE = 6 * 30 * 24 * 60 * 60  # 6 months in seconds (approximation)
 # CSRF_FAILURE_VIEW = 'core.errorviews.csrf_failure'
 
 # Prevent MIME-type sniffing (adds X-Content-Type-Options: nosniff).
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
-SESSION_COOKIE_AGE = 60 * 60 * 2
-SESSION_EXPIRE_SECONDS = 2 * 60 * 60 #2hrs
+SESSION_COOKIE_AGE = 6 * 30 * 24 * 60 * 60
+SESSION_EXPIRE_SECONDS = 6 * 30 * 24 * 60 * 60
 # SESSION_EXPIRE_AFTER_LAST_ACTIVITY = True
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_TIMEOUT_REDIRECT = "/"
