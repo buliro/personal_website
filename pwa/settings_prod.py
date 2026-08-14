@@ -35,8 +35,8 @@ CONTENT_SECURITY_POLICY = {
             'https://leroybuliro.vercel.app',
             'https://www.google-analytics.com',
             'https://*.google-analytics.com',
-            # 'https://*.googlesyndication.com',
-            # 'https://*.doubleclick.net',
+            'https://*.googlesyndication.com',
+            'https://*.doubleclick.net',
         ),
         'script-src': (
             "'self'",
@@ -93,8 +93,9 @@ CONTENT_SECURITY_POLICY = {
             "'self'",
             'data:',
             # 'https://*.googleusercontent.com',
-            # 'https://*.googlesyndication.com',
-            # 'https://*.doubleclick.net',
+            'https://*.googlesyndication.com',
+            'https://*.doubleclick.net',
+            'https://*.adtrafficquality.google'
         ),
         'manifest-src': ("'self'",),
     },
