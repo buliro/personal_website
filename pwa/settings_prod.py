@@ -35,7 +35,7 @@ CONTENT_SECURITY_POLICY = {
             'https://leroybuliro.vercel.app',
             'https://www.google-analytics.com',
             'https://*.google-analytics.com',
-            # 'https://*.googlesyndication.com',
+            'https://*.googlesyndication.com',
             # 'https://*.doubleclick.net',
         ),
         'script-src': (
